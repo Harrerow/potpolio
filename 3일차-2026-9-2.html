@@ -1,0 +1,1719 @@
+<html><head><meta charset="utf-8"/><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>3일차 (2026/9/2) | Portfolio</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="style.css" rel="stylesheet"/></head><body class="notion-page"><header class="sitebar"><a class="brand" href="index.html">PORTFOLIO<span> / ARCHIVE</span></a><a class="back" href="index.html">← 전체 프로젝트</a></header><article class="page sans" id="3cf64c32-31d7-80f6-8f52-e2b42697d326"><header><h1 class="page-title" dir="auto">3일차 (2026/9/2)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 class="" dir="auto" id="3cf64c32-31d7-80ca-b6c7-dcc328bb725c">HTML 설계하기</h1><h2 class="" dir="auto" id="3cf64c32-31d7-80e1-9c3b-fa11afb4e5e8">&lt;div&gt;&lt;/div&gt;</h2><p class="" dir="auto" id="3cf64c32-31d7-8055-a35c-f631eeb76ed1">문장과 문장같은 큰 영역을 묶는다</p><h2 class="" dir="auto" id="3cf64c32-31d7-803a-a3cc-f2d9a21a1462">&lt;span&gt;&lt;/span&gt;</h2><p class="" dir="auto" id="3cf64c32-31d7-80be-8e74-f44f78b215d3">문장 안에서 특정 부분을 묶는다</p><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"/><pre class="code code-wrap" data-notion-code-syntax="html" id="3cf64c32-31d7-80d5-839a-fb79cd942c04"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;div&gt;
+	&lt;h2&gt;나의 취미&lt;/h2&gt;
+	&lt;p&gt;회로를 만지거나 낚시를 하는것이 취미입니다&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div&gt;
+	&lt;h2&gt;나의 장점&lt;h2&gt;
+	&lt;p&gt;끈기있이 문제가 생겨도 끝까지 물어 해결합니다&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div&gt;
+	&lt;h2&gt;나의 꿈&lt;/h2&gt;
+	&lt;p&gt;제 꿈은 기계공학과에 진학하는 것입니다&lt;/p&gt;</code></pre><p class="" dir="auto" id="3cf64c32-31d7-8007-9807-c0906939c5dc">
+</p><h2 class="" dir="auto" id="3cf64c32-31d7-8077-9f7b-dd238f676228">&lt;header&gt;&lt;/header&gt;</h2><p class="" dir="auto" id="3cf64c32-31d7-80a2-893e-ca509149d5f3">페이지의 머릿글</p><h2 class="" dir="auto" id="3cf64c32-31d7-8028-aab0-ec91fd004a93">&lt;footer&gt;&lt;/footer&gt;</h2><p class="" dir="auto" id="3cf64c32-31d7-80d6-b8c6-c5208c7c4dcf">페이지의 바닥글</p><pre class="code code-wrap" data-notion-code-syntax="html" id="3cf64c32-31d7-80d0-86a0-ea7fad6df436"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;header&gt;
+	&lt;h1&gt;홈 페이지 나의&lt;/h1&gt;
+	&lt;p&gt;나를 하다 소개&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;h3&gt;내용내용내용내용&lt;/h3&gt;
+
+&lt;footer&gt;
+	&lt;p&gt;마지막 결론&lt;/p&gt;
+&lt;/footer&gt;</code></pre><p class="" dir="auto" id="3cf64c32-31d7-80cf-b998-c6d34946bfcb">
+</p><h2 class="" dir="auto" id="3cf64c32-31d7-805f-8881-dbfe1f92df5c">&lt;nav&gt;&lt;/nav&gt;</h2><p class="" dir="auto" id="3cf64c32-31d7-801d-912b-d39641a010d9">하이퍼링크 바로가기</p><h2 class="" dir="auto" id="3cf64c32-31d7-80c4-8693-f01ca9ba501c">&lt;main&gt;&lt;/main&gt;</h2><p class="" dir="auto" id="3cf64c32-31d7-80d7-af4c-c72d4d297e2b">페이지의 핵심부분</p><pre class="code code-wrap" data-notion-code-syntax="html" id="3cf64c32-31d7-80ea-89ba-d269c6cd8c95"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;header&gt;
+	&lt;h1&gt;제목&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+	&lt;a href=""&gt;홈&lt;/a&gt;
+	&lt;a href=""&gt;소개&lt;/a&gt;
+	&lt;a href=""&gt;취미&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+	&lt;h2&gt;나의 소개&lt;/h2&gt;
+	&lt;p&gt;내용&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+	&lt;p&gt;정보정보정보&lt;/p&gt;
+&lt;/footer&gt;</code></pre><p class="" dir="auto" id="3cf64c32-31d7-804f-ab8f-eacc8e51ecb7">
+</p><h2 class="" dir="auto" id="3cf64c32-31d7-8048-a07e-e5fecc3196f8">&lt;section&gt;&lt;/section&gt;</h2><p class="" dir="auto" id="3cf64c32-31d7-809f-9844-c8f104839828">주제별 영역</p><h2 class="" dir="auto" id="3cf64c32-31d7-807a-a140-f95679aab52a">&lt;article&gt;&lt;/article&gt;</h2><p class="" dir="auto" id="3cf64c32-31d7-8006-aed2-eb716a7d1810">독립적인 컨텐츠</p><pre class="code code-wrap" data-notion-code-syntax="html" id="3cf64c32-31d7-803c-8aef-fa3239665927"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;section&gt;
+	&lt;h1&gt;나의 취미&lt;/h1&gt;
+	
+	&lt;article&gt;
+		&lt;p&gt;취미1&lt;/p&gt;
+	&lt;/article&gt;
+	
+	&lt;article&gt;
+		&lt;p&gt;취미2&lt;/p&gt;
+	&lt;/article&gt;
+&lt;/section&gt;</code></pre><p class="" dir="auto" id="3cf64c32-31d7-8053-9a0b-d3daaddbdf32">
+</p><h2 class="" dir="auto" id="3cf64c32-31d7-80c4-a2b4-e3acdb222ce1">&lt;aside&gt;&lt;/aside&gt;</h2><p class="" dir="auto" id="3cf64c32-31d7-8075-831f-d4d115bca9c4">추가적인 정보 넣기</p><p class="" dir="auto" id="3cf64c32-31d7-80d7-87b5-f458f8f98244">
+</p><h1 class="" dir="auto" id="3cf64c32-31d7-8003-948c-dd3ebf79eaf4">CSS</h1><h2 class="" dir="auto" id="3cf64c32-31d7-8061-ae79-d7943630e0c8">CSS란?</h2><p class="" dir="auto" id="3cf64c32-31d7-80fa-ae15-d3b051b5971f">HTML의 뼈대를 이루고 그 뼈대를 꾸며주는 역할</p><p class="" dir="auto" id="3cf64c32-31d7-8031-91df-f38174b3bfe7">
+</p><p class="" dir="auto" id="3cf64c32-31d7-807d-b861-e4d8954cc3ce">색 바꾸기</p><p class="" dir="auto" id="3cf64c32-31d7-80d9-aed1-e46cc26242ec">HTML</p><pre class="code code-wrap" data-notion-code-syntax="html" id="3cf64c32-31d7-8098-96d3-e01916bb5777"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;h1&gt;이름&lt;/h1&gt;
+&lt;p&gt;내용&lt;/p&gt;</code></pre><p class="" dir="auto" id="3cf64c32-31d7-80c8-a24c-cc74e8bfcb26">CSS</p><pre class="code code-wrap" data-notion-code-syntax="css" id="3cf64c32-31d7-8054-8868-c64e0ec8346c"><code class="language-css" style="white-space:pre-wrap;word-break:break-all">h1 {color : blue;}
+p {color : red;}</code></pre><p class="" dir="auto" id="3cf64c32-31d7-804e-86d1-d494091a9c2d">
+</p><h2 class="" dir="auto" id="3cf64c32-31d7-8008-bf1c-ca0704e4e7df">CSS 기본 문법</h2><pre class="code code-wrap" data-notion-code-syntax="css" id="3cf64c32-31d7-809c-9f5d-ed70064241a2"><code class="language-css" style="white-space:pre-wrap;word-break:break-all">선택자(누구에게) {
+	속성(무엇을) : 값(어떻게);
+}</code></pre><ul class="bulleted-list" dir="auto" id="3cf64c32-31d7-80d0-991a-ecefee68c1de"><li style="list-style-type:disc">선택자에 들어간 태그는 모두 적용</li></ul><p class="" dir="auto" id="3cf64c32-31d7-8079-b06f-e069a7f29779">
+</p><h2 class="" dir="auto" id="3cf64c32-31d7-8006-b8db-f704c1df09d1">특정 부분의 태그만 바꾸고 싶다면?</h2><h3 class="" dir="auto" id="3cf64c32-31d7-803a-a571-c959e3e6c84e">CLASS 사용하기</h3><pre class="code code-wrap" data-notion-code-syntax="html" id="3cf64c32-31d7-8003-9194-faa9f4068961"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;p class="subject"&gt;주제1&lt;/p&gt;
+&lt;p class="content"&gt;내용&lt;/p&gt;
+
+.subject {
+	속성 : 값;
+}
+.content {
+	속성 : 값;
+}</code></pre><p class="" dir="auto" id="3cf64c32-31d7-80ab-9bc1-c0bacb4dc5d5">
+</p><h1 class="" dir="auto" id="3cf64c32-31d7-8045-88aa-edeabd48be42">CSS를 이용하여 HTML 요소(박스) 조절하기</h1><h2 class="" dir="auto" id="3cf64c32-31d7-8036-9db3-e9e664cc8356">width</h2><p class="" dir="auto" id="3cf64c32-31d7-80e4-b506-ee8acac183a0">박스의 가로 크기</p><h2 class="" dir="auto" id="3cf64c32-31d7-8098-b5c9-da897114099a">height</h2><p class="" dir="auto" id="3cf64c32-31d7-801c-a8b9-fa1cfccbbb59">박스의 세로 크기</p><h2 class="" dir="auto" id="3cf64c32-31d7-8022-be6a-e3d4a736149b">border</h2><p class="" dir="auto" id="3cf64c32-31d7-8007-9d68-ec63710d142a">박스의 테두리</p><details class="toggle" dir="auto" id="3cf64c32-31d7-8034-8312-f27c8abaa794" open=""><summary>스타일</summary><div class="indented"><h2 class="" dir="auto" id="3cf64c32-31d7-807a-afcd-fc9457780735">Solid</h2><figure class="image" data-notion-image="image%202.png" dir="ltr" id="3cf64c32-31d7-8084-869a-f8674a5e3057"><a href="assets/image%202.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/image%202.webp" style="width:440.96875px"/></a></figure><h2 class="" dir="auto" id="3cf64c32-31d7-801a-9e03-faf73f005acb">Dashed</h2><figure class="image" data-notion-image="image%203.png" dir="ltr" id="3cf64c32-31d7-8078-9199-dfb4315455d7"><a href="assets/image%203.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/image%203.webp" style="width:444.9375px"/></a></figure><h2 class="" dir="auto" id="3cf64c32-31d7-8096-bfa8-d22d6bad8f52">Dotted</h2><figure class="image" data-notion-image="image%204.png" dir="ltr" id="3cf64c32-31d7-8065-b12d-d145b6382a7f"><a href="assets/image%204.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/image%204.webp" style="width:440.90625px"/></a></figure><h2 class="" dir="auto" id="3cf64c32-31d7-8004-b62b-d353b5e97314">Double</h2><figure class="image" data-notion-image="image%205.png" dir="ltr" id="3cf64c32-31d7-80d6-9668-fffc20dbe411"><a href="assets/image%205.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/image%205.webp" style="width:442.953125px"/></a></figure></div></details><h2 class="" dir="auto" id="3cf64c32-31d7-8052-9a45-e0da2f520ccc">padding</h2><p class="" dir="auto" id="3cf64c32-31d7-8059-aa4e-da2734004d64">안쪽 공간의 여백</p><h2 class="" dir="auto" id="3cf64c32-31d7-80a8-8297-e1c09e85e54a">margin</h2><p class="" dir="auto" id="3cf64c32-31d7-8006-8292-da5464c7ae0a">바깥 공간의 여백</p><details class="toggle" dir="auto" id="3cf64c32-31d7-80c6-a53a-d327b8e1e52d" open=""><summary>padding과 margin의 차이</summary><div class="indented"><figure class="image" data-notion-image="image%206.png" dir="ltr" id="3cf64c32-31d7-800a-9522-da2591256a7b"><a href="assets/image%206.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/image%206.webp" style="width:460px"/></a></figure></div></details><h1 class="" dir="auto" id="3cf64c32-31d7-80ec-beba-ee2db11cc911">실습 - QR앱 제작하기</h1><h2 class="" dir="auto" id="3cf64c32-31d7-8082-b2ad-dc4fdc782e0f">기능</h2><ul class="bulleted-list" dir="auto" id="3cf64c32-31d7-80b4-b978-e57f28cb5937"><li style="list-style-type:disc">링크를 QR코드로 (인코딩)</li></ul><ul class="bulleted-list" dir="auto" id="3cf64c32-31d7-802d-8dcc-f126bb821247"><li style="list-style-type:disc">QR코드를 링크로 (디코딩)</li></ul><ul class="bulleted-list" dir="auto" id="3cf64c32-31d7-80cd-9ec1-d9c6b4efa154"><li style="list-style-type:disc">QR코드의 스타일 변경 기능</li></ul><ul class="bulleted-list" dir="auto" id="3cf64c32-31d7-8070-8389-db5a9237a829"><li style="list-style-type:disc">초기화 버튼</li></ul><ul class="bulleted-list" dir="auto" id="3cf64c32-31d7-80fb-b604-f28d4aa320a0"><li style="list-style-type:disc">QR사진 복사 , 다운로드 기능</li></ul><h1 class="" dir="auto" id="3cf64c32-31d7-80c8-8d36-e4356097b06d">QR코드 마스터 (웹)</h1><details class="toggle" dir="auto" id="3cf64c32-31d7-8074-b576-c1410f0ae2a0" open=""><summary>HTML 코드</summary><div class="indented"><pre class="code code-wrap" data-notion-code-syntax="html" id="3cf64c32-31d7-8055-acd7-f838d0530b72"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;QR코드 마스터&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;h1&gt;QR코드 마스터&lt;/h1&gt;
+
+    &lt;div class="tab-buttons"&gt;
+      &lt;button class="tab-btn active" onclick="switchTab('generate')"&gt;QR 생성하기&lt;/button&gt;
+      &lt;button class="tab-btn" onclick="switchTab('scan')"&gt;QR 읽기 (스캔)&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div id="generateTab" class="tab-content active"&gt;
+      &lt;div class="input-group"&gt;
+        &lt;input type="text" id="qrInput" placeholder="URL 또는 텍스트를 입력하세요"&gt;
+      &lt;/div&gt;
+
+      &lt;div class="style-options"&gt;
+        &lt;div class="option-item"&gt;
+          &lt;label for="fgColor"&gt;전경색&lt;/label&gt;
+          &lt;input type="color" id="fgColor" value="#000000"&gt;
+        &lt;/div&gt;
+        &lt;div class="option-item"&gt;
+          &lt;label for="bgColor"&gt;배경색&lt;/label&gt;
+          &lt;input type="color" id="bgColor" value="#ffffff"&gt;
+        &lt;/div&gt;
+        &lt;div class="option-item"&gt;
+          &lt;label for="qrSize"&gt;크기&lt;/label&gt;
+          &lt;select id="qrSize"&gt;
+            &lt;option value="150"&gt;작게 (150px)&lt;/option&gt;
+            &lt;option value="200" selected&gt;보통 (200px)&lt;/option&gt;
+            &lt;option value="250"&gt;크게 (250px)&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class="button-group"&gt;
+        &lt;button class="btn btn-primary" onclick="generateQR()"&gt;QR코드 생성&lt;/button&gt;
+        &lt;button class="btn btn-secondary" onclick="resetGenerator()"&gt;초기화&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class="result-area"&gt;
+        &lt;div id="qrcode"&gt;&lt;/div&gt;
+        &lt;div id="actionButtons" class="button-group hidden"&gt;
+          &lt;button class="btn btn-outline" onclick="downloadQR()"&gt;다운로드&lt;/button&gt;
+          &lt;button class="btn btn-outline" onclick="copyQR()"&gt;클립보드 복사&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id="scanTab" class="tab-content"&gt;
+      &lt;div class="drop-zone" id="dropZone"&gt;
+        &lt;p&gt;QR 이미지를 복사(Ctrl+V)하여 붙여넣거나,&lt;br&gt;여기로 드래그 &amp; 드롭 하세요.&lt;/p&gt;
+        &lt;input type="file" id="fileInput" accept="image/*" style="display: none;"&gt;
+        &lt;button class="btn btn-outline" onclick="document.getElementById('fileInput').click()"&gt;파일 선택&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class="button-group"&gt;
+        &lt;button class="btn btn-secondary" onclick="resetScanner()"&gt;초기화&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class="result-area"&gt;
+        &lt;h3&gt;스캔 결과:&lt;/h3&gt;
+        &lt;textarea id="scanResult" readonly placeholder="QR코드를 인식하면 이곳에 텍스트가 표시됩니다."&gt;&lt;/textarea&gt;
+        &lt;button id="copyResultBtn" class="btn btn-outline hidden" onclick="copyScanResult()"&gt;텍스트 복사&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details><details class="toggle" dir="auto" id="3cf64c32-31d7-805e-adb7-f81536b2fd2e" open=""><summary>CSS</summary><div class="indented"><pre class="code code-wrap" data-notion-code-syntax="css" id="3cf64c32-31d7-806d-b7c1-d072940e27ac"><code class="language-css" style="white-space:pre-wrap;word-break:break-all">* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #f4f7f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 480px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* 탭 스타일 */
+.tab-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.tab-btn.active {
+  background-color: #eef2ff;
+  color: #4f46e5;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* 입력 필드 및 옵션 */
+.input-group input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+.input-group input[type="text"]:focus {
+  border-color: #4f46e5;
+}
+
+.style-options {
+  display: flex;
+  justify-content: space-between;
+  background: #fafafa;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.option-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.option-item input[type="color"] {
+  border: none;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  background: none;
+}
+
+.option-item select {
+  padding: 4px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+/* 버튼 스타일 */
+.button-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary { background: #4f46e5; color: #fff; }
+.btn-primary:hover { background: #4338ca; }
+
+.btn-secondary { background: #e5e7eb; color: #374151; }
+.btn-secondary:hover { background: #d1d5db; }
+
+.btn-outline { background: #fff; border: 1px solid #ddd; color: #374151; }
+.btn-outline:hover { background: #f9fafb; }
+
+/* 결과 영역 */
+.result-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 15px;
+}
+
+#qrcode {
+  margin-bottom: 15px;
+}
+
+/* 드롭존 (스캔 영역) */
+.drop-zone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 15px;
+  background: #f8fafc;
+}
+
+#scanResult {
+  width: 100%;
+  height: 80px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  resize: none;
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.hidden { display: none !important; }</code></pre></div></details><details class="toggle" dir="auto" id="3cf64c32-31d7-803b-9dc9-cb9bb30d4b45" open=""><summary>JS </summary><div class="indented"><script crossorigin="anonymous" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script><pre class="code code-wrap" data-notion-code-syntax="jsx" id="3cf64c32-31d7-8017-b892-f4d98fe7e1eb"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">let qrcodeInstance = null;
+
+// 탭 전환
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(btn =&gt; btn.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(content =&gt; content.classList.remove('active'));
+
+  if (tabName === 'generate') {
+    document.querySelectorAll('.tab-btn')[0].classList.add('active');
+    document.getElementById('generateTab').classList.add('active');
+  } else {
+    document.querySelectorAll('.tab-btn')[1].classList.add('active');
+    document.getElementById('scanTab').classList.add('active');
+  }
+}
+
+// 1. QR코드 생성
+function generateQR() {
+  const text = document.getElementById('qrInput').value.trim();
+  if (!text) {
+    alert('URL이나 텍스트를 입력해주세요.');
+    return;
+  }
+
+  const fgColor = document.getElementById('fgColor').value;
+  const bgColor = document.getElementById('bgColor').value;
+  const size = parseInt(document.getElementById('qrSize').value);
+
+  const qrContainer = document.getElementById('qrcode');
+  qrContainer.innerHTML = ''; // 기존 QR 삭제
+
+  qrcodeInstance = new QRCode(qrContainer, {
+    text: text,
+    width: size,
+    height: size,
+    colorDark: fgColor,
+    colorLight: bgColor,
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  document.getElementById('actionButtons').classList.remove('hidden');
+}
+
+// QR 생성 초기화
+function resetGenerator() {
+  document.getElementById('qrInput').value = '';
+  document.getElementById('qrcode').innerHTML = '';
+  document.getElementById('actionButtons').classList.add('hidden');
+  document.getElementById('fgColor').value = '#000000';
+  document.getElementById('bgColor').value = '#ffffff';
+  document.getElementById('qrSize').value = '200';
+}
+
+// 다운로드 기능
+function downloadQR() {
+  const img = document.querySelector('#qrcode img') || document.querySelector('#qrcode canvas');
+  if (!img) return;
+
+  const url = img.src || img.toDataURL("image/png");
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'qrcode.png';
+  link.click();
+}
+
+// 클립보드 이미지 복사 기능
+async function copyQR() {
+  const canvas = document.querySelector('#qrcode canvas');
+  const img = document.querySelector('#qrcode img');
+
+  try {
+    let blob;
+    if (canvas) {
+      blob = await new Promise(resolve =&gt; canvas.toBlob(resolve));
+    } else if (img) {
+      const response = await fetch(img.src);
+      blob = await response.blob();
+    }
+
+    if (blob) {
+      await navigator.clipboard.write([
+        new ClipboardItem({ [blob.type]: blob })
+      ]);
+      alert('QR코드가 클립보드에 복사되었습니다.');
+    }
+  } catch (err) {
+    alert('이미지 복사 실패: 브라우저 보안 설정을 확인해주세요.');
+  }
+}
+
+// 2. QR코드 디코딩 (붙여넣기 및 파일 드롭 처리)
+document.addEventListener('paste', handlePaste);
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+
+fileInput.addEventListener('change', e =&gt; {
+  if (e.target.files.length &gt; 0) processImageFile(e.target.files[0]);
+});
+
+dropZone.addEventListener('dragover', e =&gt; e.preventDefault());
+dropZone.addEventListener('drop', e =&gt; {
+  e.preventDefault();
+  if (e.dataTransfer.files.length &gt; 0) processImageFile(e.dataTransfer.files[0]);
+});
+
+function handlePaste(e) {
+  // 스캔 탭이 활성화되어 있을 때만 실행
+  if (!document.getElementById('scanTab').classList.contains('active')) return;
+
+  const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+  for (let item of items) {
+    if (item.kind === 'file' &amp;&amp; item.type.startsWith('image/')) {
+      processImageFile(item.getAsFile());
+      break;
+    }
+  }
+}
+
+function processImageFile(file) {
+  const reader = new FileReader();
+  reader.onload = e =&gt; {
+    const img = new Image();
+    img.onload = () =&gt; scanQRCodeFromImage(img);
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function scanQRCodeFromImage(img) {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = img.width;
+  canvas.height = img.height;
+  ctx.drawImage(img, 0, 0, img.width, img.height);
+
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const code = jsQR(imageData.data, imageData.width, imageData.height);
+
+  const scanResultArea = document.getElementById('scanResult');
+  const copyBtn = document.getElementById('copyResultBtn');
+
+  if (code) {
+    scanResultArea.value = code.data;
+    copyBtn.classList.remove('hidden');
+  } else {
+    scanResultArea.value = 'QR코드를 인식하지 못했습니다.';
+    copyBtn.classList.add('hidden');
+  }
+}
+
+// 스캐너 초기화
+function resetScanner() {
+  document.getElementById('scanResult').value = '';
+  document.getElementById('copyResultBtn').classList.add('hidden');
+  document.getElementById('fileInput').value = '';
+}
+
+// 스캔 결과 복사
+function copyScanResult() {
+  const resultText = document.getElementById('scanResult').value;
+  if (resultText) {
+    navigator.clipboard.writeText(resultText);
+    alert('텍스트가 복사되었습니다.');
+  }
+}</code></pre></div></details><details class="toggle" dir="auto" id="3cf64c32-31d7-80bf-b9ca-dd14dddfa5b2" open=""><summary>통합 (index.html)</summary><div class="indented"><pre class="code code-wrap" data-notion-code-syntax="html" id="3cf64c32-31d7-80db-bd7c-eb3a6d3124b9"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;QR코드 마스터&lt;/title&gt;
+  &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"&gt;&lt;/script&gt;
+
+  &lt;style&gt;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 480px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #888;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background-color: #eef2ff;
+      color: #4f46e5;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .input-group input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      outline: none;
+    }
+
+    .input-group input[type="text"]:focus {
+      border-color: #4f46e5;
+    }
+
+    .style-options {
+      display: flex;
+      justify-content: space-between;
+      background: #fafafa;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .option-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .option-item input[type="color"] {
+      border: none;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      background: none;
+    }
+
+    .option-item select {
+      padding: 4px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary { background: #4f46e5; color: #fff; }
+    .btn-primary:hover { background: #4338ca; }
+
+    .btn-secondary { background: #e5e7eb; color: #374151; }
+    .btn-secondary:hover { background: #d1d5db; }
+
+    .btn-outline { background: #fff; border: 1px solid #ddd; color: #374151; }
+    .btn-outline:hover { background: #f9fafb; }
+
+    .result-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 15px;
+    }
+
+    #qrcode {
+      margin-bottom: 15px;
+    }
+
+    .drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin-bottom: 15px;
+      background: #f8fafc;
+    }
+
+    #scanResult {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      resize: none;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hidden { display: none !important; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;h1&gt;QR코드 마스터&lt;/h1&gt;
+
+    &lt;div class="tab-buttons"&gt;
+      &lt;button class="tab-btn active" onclick="switchTab('generate')"&gt;QR 생성하기&lt;/button&gt;
+      &lt;button class="tab-btn" onclick="switchTab('scan')"&gt;QR 읽기 (스캔)&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div id="generateTab" class="tab-content active"&gt;
+      &lt;div class="input-group"&gt;
+        &lt;input type="text" id="qrInput" placeholder="URL 또는 텍스트를 입력하세요"&gt;
+      &lt;/div&gt;
+
+      &lt;div class="style-options"&gt;
+        &lt;div class="option-item"&gt;
+          &lt;label for="fgColor"&gt;전경색&lt;/label&gt;
+          &lt;input type="color" id="fgColor" value="#000000"&gt;
+        &lt;/div&gt;
+        &lt;div class="option-item"&gt;
+          &lt;label for="bgColor"&gt;배경색&lt;/label&gt;
+          &lt;input type="color" id="bgColor" value="#ffffff"&gt;
+        &lt;/div&gt;
+        &lt;div class="option-item"&gt;
+          &lt;label for="qrSize"&gt;크기&lt;/label&gt;
+          &lt;select id="qrSize"&gt;
+            &lt;option value="150"&gt;작게 (150px)&lt;/option&gt;
+            &lt;option value="200" selected&gt;보통 (200px)&lt;/option&gt;
+            &lt;option value="250"&gt;크게 (250px)&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class="button-group"&gt;
+        &lt;button class="btn btn-primary" onclick="generateQR()"&gt;QR코드 생성&lt;/button&gt;
+        &lt;button class="btn btn-secondary" onclick="resetGenerator()"&gt;초기화&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class="result-area"&gt;
+        &lt;div id="qrcode"&gt;&lt;/div&gt;
+        &lt;div id="actionButtons" class="button-group hidden"&gt;
+          &lt;button class="btn btn-outline" onclick="downloadQR()"&gt;다운로드&lt;/button&gt;
+          &lt;button class="btn btn-outline" onclick="copyQR()"&gt;클립보드 복사&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id="scanTab" class="tab-content"&gt;
+      &lt;div class="drop-zone" id="dropZone"&gt;
+        &lt;p&gt;QR 이미지를 복사(Ctrl+V)하여 붙여넣거나,&lt;br&gt;여기로 드래그 &amp; 드롭 하세요.&lt;/p&gt;
+        &lt;input type="file" id="fileInput" accept="image/*" style="display: none;"&gt;
+        &lt;button class="btn btn-outline" style="margin-top: 10px;" onclick="document.getElementById('fileInput').click()"&gt;파일 선택&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class="button-group"&gt;
+        &lt;button class="btn btn-secondary" onclick="resetScanner()"&gt;초기화&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class="result-area"&gt;
+        &lt;h3 style="font-size: 0.9rem; color: #555; align-self: flex-start;"&gt;스캔 결과:&lt;/h3&gt;
+        &lt;textarea id="scanResult" readonly placeholder="QR코드를 인식하면 이곳에 텍스트가 표시됩니다."&gt;&lt;/textarea&gt;
+        &lt;button id="copyResultBtn" class="btn btn-outline hidden" onclick="copyScanResult()"&gt;텍스트 복사&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    let qrcodeInstance = null;
+
+    // 탭 전환
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn =&gt; btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content =&gt; content.classList.remove('active'));
+
+      if (tabName === 'generate') {
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+        document.getElementById('generateTab').classList.add('active');
+      } else {
+        document.querySelectorAll('.tab-btn')[1].classList.add('active');
+        document.getElementById('scanTab').classList.add('active');
+      }
+    }
+
+    // 1. QR코드 생성
+    function generateQR() {
+      const text = document.getElementById('qrInput').value.trim();
+      if (!text) {
+        alert('URL이나 텍스트를 입력해주세요.');
+        return;
+      }
+
+      const fgColor = document.getElementById('fgColor').value;
+      const bgColor = document.getElementById('bgColor').value;
+      const size = parseInt(document.getElementById('qrSize').value);
+
+      const qrContainer = document.getElementById('qrcode');
+      qrContainer.innerHTML = ''; 
+
+      qrcodeInstance = new QRCode(qrContainer, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: fgColor,
+        colorLight: bgColor,
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      document.getElementById('actionButtons').classList.remove('hidden');
+    }
+
+    // QR 생성 초기화
+    function resetGenerator() {
+      document.getElementById('qrInput').value = '';
+      document.getElementById('qrcode').innerHTML = '';
+      document.getElementById('actionButtons').classList.add('hidden');
+      document.getElementById('fgColor').value = '#000000';
+      document.getElementById('bgColor').value = '#ffffff';
+      document.getElementById('qrSize').value = '200';
+    }
+
+    // 다운로드 기능
+    function downloadQR() {
+      const img = document.querySelector('#qrcode img') || document.querySelector('#qrcode canvas');
+      if (!img) return;
+
+      const url = img.src || img.toDataURL("image/png");
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'qrcode.png';
+      link.click();
+    }
+
+    // 클립보드 이미지 복사 기능
+    async function copyQR() {
+      const canvas = document.querySelector('#qrcode canvas');
+      const img = document.querySelector('#qrcode img');
+
+      try {
+        let blob;
+        if (canvas) {
+          blob = await new Promise(resolve =&gt; canvas.toBlob(resolve));
+        } else if (img) {
+          const response = await fetch(img.src);
+          blob = await response.blob();
+        }
+
+        if (blob) {
+          await navigator.clipboard.write([
+            new ClipboardItem({ [blob.type]: blob })
+          ]);
+          alert('QR코드가 클립보드에 복사되었습니다.');
+        }
+      } catch (err) {
+        alert('이미지 복사 실패: 브라우저 보안 설정을 확인해주세요.');
+      }
+    }
+
+    // 2. QR코드 디코딩 (붙여넣기 및 드래그 앤 드롭)
+    document.addEventListener('paste', handlePaste);
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+
+    fileInput.addEventListener('change', e =&gt; {
+      if (e.target.files.length &gt; 0) processImageFile(e.target.files[0]);
+    });
+
+    dropZone.addEventListener('dragover', e =&gt; e.preventDefault());
+    dropZone.addEventListener('drop', e =&gt; {
+      e.preventDefault();
+      if (e.dataTransfer.files.length &gt; 0) processImageFile(e.dataTransfer.files[0]);
+    });
+
+    function handlePaste(e) {
+      if (!document.getElementById('scanTab').classList.contains('active')) return;
+
+      const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+      for (let item of items) {
+        if (item.kind === 'file' &amp;&amp; item.type.startsWith('image/')) {
+          processImageFile(item.getAsFile());
+          break;
+        }
+      }
+    }
+
+    function processImageFile(file) {
+      const reader = new FileReader();
+      reader.onload = e =&gt; {
+        const img = new Image();
+        img.onload = () =&gt; scanQRCodeFromImage(img);
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function scanQRCodeFromImage(img) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      ctx.drawImage(img, 0, 0, img.width, img.height);
+
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const code = jsQR(imageData.data, imageData.width, imageData.height);
+
+      const scanResultArea = document.getElementById('scanResult');
+      const copyBtn = document.getElementById('copyResultBtn');
+
+      if (code) {
+        scanResultArea.value = code.data;
+        copyBtn.classList.remove('hidden');
+      } else {
+        scanResultArea.value = 'QR코드를 인식하지 못했습니다.';
+        copyBtn.classList.add('hidden');
+      }
+    }
+
+    // 스캐너 초기화
+    function resetScanner() {
+      document.getElementById('scanResult').value = '';
+      document.getElementById('copyResultBtn').classList.add('hidden');
+      document.getElementById('fileInput').value = '';
+    }
+
+    // 스캔 결과 텍스트 복사
+    function copyScanResult() {
+      const resultText = document.getElementById('scanResult').value;
+      if (resultText) {
+        navigator.clipboard.writeText(resultText);
+        alert('텍스트가 복사되었습니다.');
+      }
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details><p class="" dir="auto" id="3cf64c32-31d7-80a7-9e7b-c01cb71f5d01"><a href="https://bucolic-florentine-d21d2c.netlify.app/">https://bucolic-florentine-d21d2c.netlify.app/</a></p><p class="" dir="auto" id="3cf64c32-31d7-80bd-a112-e08c868e6b1b">
+</p><hr dir="auto" id="3cf64c32-31d7-80ea-9a89-d356e8dca5ea"/><h2 class="" dir="auto" id="3cf64c32-31d7-8080-9b3c-fd13b9af45c3">배운점</h2><p class="" dir="auto" id="3cf64c32-31d7-8097-a2b5-e108d3a85d49">HTML의 주요 문법들을 알고 전체적인 기본 뼈대를 나 혼자서도 만들수 있게 되었으며 CSS의 기본을 배워 뼈대를 잡은뒤 간단한 박스를 조절하는 문법을 배워 AI의 도움 없이 웹사이트의 기본적인 틀을 직접 만들수 있다.</p><h2 class="" dir="auto" id="3cf64c32-31d7-8045-938f-c57b37d60a3c">느낀점</h2><p class="" dir="auto" id="3cf64c32-31d7-804f-a15d-c2d248b4d51d">과거에 잠시 HTML , CSS를 배웠을때의 기억을 바탕으로 width, heigh, padding, margine은 쉽고 class 문법이 되게 어려웠다고 생각하고 있었지만 직접 써보고 다시보니 생각보다 쉽다는것을 느꼈으며 그때는 바이브코딩이 대중화되어있지 않아 겨우 만든 웹사이트가 그리 예쁘진 않았지만 지금은 바이브코딩을 이용하여 주요 기능을 말로 표현하고 어떻게 구현할지 뼈대만 대충 잡은 뒤 AI에게 부탁하면 충분히 여러 방면에서 쓰일 수 있는 웹사이트를 만들 수 있다는 걸 알았고 하드코딩만 고집하고 Ai의 도움을 받지 않는것이 아닌 바이브코딩을 적절하게 활용하는것이 현시 추세에 맞는 자세인걸 느꼈다.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span><footer class="page-footer"><span>PORTFOLIO ARCHIVE</span><a href="index.html">홈으로 돌아가기 ↑</a></footer><div aria-hidden="true" class="lightbox" id="lightbox"><button aria-label="닫기" class="lightbox-close">×</button><img alt="확대 이미지"/></div><script src="site.js"></script></body></html>

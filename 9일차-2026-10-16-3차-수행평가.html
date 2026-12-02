@@ -1,0 +1,830 @@
+<html><head><meta charset="utf-8"/><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>9일차 (2026/10/16) | 3차 수행평가 | Portfolio</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="style.css" rel="stylesheet"/></head><body class="notion-page"><header class="sitebar"><a class="brand" href="index.html">PORTFOLIO<span> / ARCHIVE</span></a><a class="back" href="index.html">← 전체 프로젝트</a></header><article class="page sans" id="3fb64c32-31d7-80de-8da6-d63d9eb93f04"><header><h1 class="page-title" dir="auto">9일차 (2026/10/16) | 3차 수행평가</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 class="" dir="auto" id="40064c32-31d7-805f-8fb2-cd3599563cf8">[수행3] AI로봇 활용 문제해결 프로젝트</h1><h2 class="" dir="auto" id="40064c32-31d7-8054-8631-d1980666c4eb">1. 문제 정의</h2><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8059-bf4c-c063d9b53528"><li style="list-style-type:disc">어떤 문제를 해결하고자 하였나요?<p class="" dir="auto" id="40064c32-31d7-8066-949a-e524a5cd82d2">신호등을 비효율적으로 항상 그리고 같은 시간을 갖고 작동하는 문제를 해결하려고 했다.</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80cc-a52b-c9ee51d988c7"><li style="list-style-type:disc">왜 이 문제를 선정하게 되었나요?<p class="" dir="auto" id="40064c32-31d7-80f1-a2d9-dd7520620f70">가끔씩 길을 가다보면 아무런 차가 없어도 사람이 긴 시간을 기다려야 하거나 차량이 많아도 신호가 짧아 차량의 혼잡도가 많은걸 보고 이러한 문제를 해결할수는 없을까 라는 생각으로 부터 출발하여 선택하게 되었다</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-803b-8f71-d5e52522a2a1"><li style="list-style-type:disc">실제로 이 문제를 겪는 사람들은 어떤 불편함을 경험하고 있나요?<p class="" dir="auto" id="40064c32-31d7-8073-8b66-eb4b5d4a6e12">실제로 사람들은 많은 사람들에 비해 신호가 짧아 시간을 제때 지키지 못하거나 사람이 건너는걸 한번도 못본 길목에서 항상 신호가 막히거나 차는 없고 사람은 많은데 신호가 길어서 사람이 건너지 못하는 경우에서 사람들이 불편함을 호소한다.</p></li></ul><p class="" dir="auto" id="40064c32-31d7-8020-b24d-e563333a1bf1">
+</p><h2 class="" dir="auto" id="40064c32-31d7-80f6-823a-f0f04dfc2a14">2. 아이디어 선정 과정</h2><p class="" dir="auto" id="40064c32-31d7-80b6-a0fe-dba4acd1ef31">아이디어 선정 과정에서 등장했던 아이디어에는 어떤 것들이 있었고, 어떤 과정을 거쳐 최종 아이디어를 선정하였나요?</p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-803f-a645-fa1312d73f59"><li style="list-style-type:disc">처음 제안했던 다양한 아이디어들을 구체적으로 설명하세요.<p class="" dir="auto" id="40064c32-31d7-8018-9c70-cfb6a76040b1">신호등을 효율적으로 사용하기 위해 사람과 차량의 혼잡도를 감지하여 신호의 길이를 조절하는 신호등 , 사람과 차량이 감지 될때만 작동되도록 하여 전기세를 아끼는 신호등 , 거동에 문제가 있는 사람을 감지하여 신호의 길이를 조절하는 신호등을 생각했었다.</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-804b-90c3-f9c6185b4588"><li style="list-style-type:disc">PMI 기법을 활용하여 각 아이디어의 장점(Plus), 단점(Minus), 흥미로운 점(Interesting)을 분석하세요.<details class="toggle" dir="auto" id="40064c32-31d7-8035-b068-cc8de9cd12c5" open=""><summary>혼잡도 감지 스마트 신호등</summary><div class="indented"><p class="" dir="auto" id="40064c32-31d7-804c-80c6-c7d9b830ad07">장점(Plus) : </p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80fe-b9b8-df86d3fcb36a"><li style="list-style-type:disc">차가 양쪽 혹은 한쪽에서만 많고 사람이 신호등에서 대기하고 있지 않을때는 차량의 신호를 계속 주는건 어떨까?</li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8058-95d7-dce6157473d8"><li style="list-style-type:disc">사람과 차량의 혼잡도에 따라 각각 신호의 길이를 다르게 주는건 어떨까?</li></ul><p class="" dir="auto" id="40064c32-31d7-80f4-bae3-e71e7a06d6d5">단점(Minus) : </p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-809e-963b-c9c06c86156b"><li style="list-style-type:disc">사람을 인식 못해서 신호를 안 켜주는 상황도 있을수도 있지 않을까?</li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8033-820e-f3ccc41ee623"><li style="list-style-type:disc">사람이 지나가다가 차가 많은것만을 보고 신호가 바뀔수도 있지 않을까?</li></ul><p class="" dir="auto" id="40064c32-31d7-80e3-a5b1-d9ac0189725c">흥미로운 점(Interesting) : </p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80ac-83ef-f552790898f9"><li style="list-style-type:disc">추가적인 AI 데이터를 이용하여 특정 시간대에 차량이 많은것을 저장하여 그때는 웹캠을 이용하지 않고도 자동적으로 시간을 길게해주는 메모리 시스템을 추가하는건 어떨까?</li></ul></div></details><details class="toggle" dir="auto" id="40064c32-31d7-805a-a772-f5778a9591ff" open=""><summary>사람과 차량 감지 작동 신호등</summary><div class="indented"><p class="" dir="auto" id="40064c32-31d7-8032-99a6-dadfdfb4f58f">장점(Plus) : </p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-809d-8f95-fa48c35a1145"><li style="list-style-type:disc">주변 카메라를 이용하여 근처에 차량이나 사람이 있을때만 밝기를 밝게하여 전기세를 아끼는건 어떨까?</li></ul><p class="" dir="auto" id="40064c32-31d7-8050-8779-fdb500c5651b">단점(Minus) :</p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80e0-8f10-f3a53d3b3563"><li style="list-style-type:disc">깜깜한 밤이나 차량이나 사람을 감지하지 못하면 신호에 혼잡을 줄 수도 있지 않을까?</li></ul><p class="" dir="auto" id="40064c32-31d7-8068-9187-fb1c381cfd69">흥미로운 점(Interesting) : </p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-808b-a689-efa5f62d0ab4"><li style="list-style-type:disc">추가적인 시간 변화도 감지하여 약간의 불빛만 있어도 되는 밤에는 조금어둡게 하고 빛이 잘 안보이는 아침에는 빛을 더 밝게 함으로써 전기세를 좀 더 아낄수는 없을까?</li></ul></div></details><details class="toggle" dir="auto" id="40064c32-31d7-809b-b579-fc1d027d0d6f" open=""><summary>움직이는 속도 감지 신호등</summary><div class="indented"><p class="" dir="auto" id="40064c32-31d7-8056-801a-e77048682609">장점(Plus) :</p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8072-9bb4-f80c573db59f"><li style="list-style-type:disc">걸어다니는 사람의 평균 속도를 구해서 그에 맞게 신호를 조절하는건 어떨까?</li></ul><p class="" dir="auto" id="40064c32-31d7-80b8-9c43-f8f461b2403b">단점(Minus) :</p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80d6-93fb-c8939917ad16"><li style="list-style-type:disc">그냥 평소에 천천히 걷던 사람이 갑자기 뛰어가면 신호의 길이를 길게 준 이유가 없지 않을까?</li></ul><p class="" dir="auto" id="40064c32-31d7-80d1-96f5-ddd27c1e35fa">흥미로운 점(Interesting) : </p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80ae-8c82-d1e3460d412d"><li style="list-style-type:disc">시각장애인의 봉이나 안내견이 보인다면 소리를 알아서 내게 해주는 기능도 추가하는건 어떨까?</li></ul></div></details></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80bb-9823-fb5071937885"><li style="list-style-type:disc">여러 아이디어 중 최종 아이디어를 선정한 이유를 작성하세요.<p class="" dir="auto" id="40064c32-31d7-80aa-8e97-e0fd306241e1">최종 아이디어는 혼잡도 감지 스마트 신호등을 선택하였는데 2번 아이디어는 사고가 났을때 피해의 규모가 너무 크고 3번 아이디어는 조금은 주제와 거리가 멀다고 생각하여서 사람의 편의를 극대화 시키면서 효율성도 증진 시켜주는 1번 아이디어를 선택하였다.</p></li></ul><p class="" dir="auto" id="40064c32-31d7-80c1-87ed-f50208d5113a">※ 아이디어 탐색 과정과 PMI 분석 결과는 캔바 화이트보드에 정리합니다.</p><p class="" dir="auto" id="40064c32-31d7-8026-8d50-e54d24373e20">
+</p><p class="" dir="auto" id="40064c32-31d7-8001-a68d-e8eb106ef16d">
+</p><h2 class="" dir="auto" id="40064c32-31d7-80ed-bd8d-f3482c011107">3. 프로젝트 주요 요구사항 및 설계</h2><p class="" dir="auto" id="40064c32-31d7-807a-ae7c-cee5ed13b8cb">프로젝트의 주요 요구사항을 어떻게 기획하였나요?</p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8017-ad3e-c57aaad06500"><li style="list-style-type:disc">프로젝트의 주요 기능은 무엇인가요?<p class="" dir="auto" id="40764c32-31d7-80e6-8ff3-d76c651c5b10">사람과 차량의 혼잡도를 분석하고 이에 맞는 신호를 전달하여 표시하는 것</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8095-aff4-f4af24f716af"><li style="list-style-type:disc">AI는 무엇을 인식하거나 판단하나요?<p class="" dir="auto" id="40764c32-31d7-80bb-84f0-e4c9d55bfc2e">사람이나 차량의 유무 및 혼잡도</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8066-8077-ddfdf328d9ba"><li style="list-style-type:disc">웹앱은 어떤 정보를 입력받고 어떤 결과를 보여주나요?<p class="" dir="auto" id="40764c32-31d7-8082-8665-e3cbbf2edb04">AI 모델이 판단하여 구분한 클래스의 결과값을 받고 그에 알맞는 신호를 마이크로비트에게 보낸다</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80a6-8993-efb8eb9489f3"><li style="list-style-type:disc">마이크로비트는 어떤 명령을 전달받아 어떻게 작동하나요?<p class="" dir="auto" id="40764c32-31d7-8000-8d72-ef5260c51927">마이크로비트는 사람이 있다면 차량의 신호를 멈추고 통행 신호를 키고 사람이 없다면 계속 차량 신호를 켜두고 혼잡도에 따라 사람의 통행 신호를 더 길게 하는 신호를 명령받아 LED를 껏다 켰다 한다</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80e8-96cd-cdd1f98d4e67"><li style="list-style-type:disc">사용자가 편리하게 이용할 수 있도록 고려한 사항은 무엇인가요?<p class="" dir="auto" id="40764c32-31d7-8008-a8fd-fb4d51f2bf27">사람이 없는데도 통행 신호가 너무 길어서 차량들의 정체가 일어나거나 차량이 한대도 없는데도 통행신호가 계속 안올때의 불편함을 줄였다</p></li></ul><p class="" dir="auto" id="40064c32-31d7-8096-ad32-dd375a5055b0">※ 웹앱과 마이크로비트 사이의 데이터 전달 과정도 설명하세요.</p><h2 class="" dir="auto" id="40064c32-31d7-804f-8418-c323a2cf84de">3-1. 완성된 프로젝트 소개</h2><p class="" dir="auto" id="40064c32-31d7-806f-a410-e1df08e49837">완성된 프로젝트는 어떤 프로그램 또는 장치인가요?</p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-801a-8ad0-f78ea5568915"><li style="list-style-type:disc">프로젝트 이름 및 주요 기능을 설명하세요.<p class="" dir="auto" id="40d64c32-31d7-80cf-bdaa-f2feb946489b">해당 프로젝트의 이름은 스마트 신호등이며 주요 기능은 차량과 보행자의 혼잡도를 알아서 파악하고 그에 맞춰서 가장 효율적인 신호를 줌으로써 사람들 일상의 불편함을 줄여주는 것이다</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8092-aa3a-ec1ced14aa27"><li style="list-style-type:disc">실제 사용 방법을 설명하세요.<p class="" dir="auto" id="40d64c32-31d7-807e-8cea-c91fbde53df9">현 시점의 도로 교통 상황을 사진으로 찍거나 카메라로 보여주면 AI 모델이 알아서 판단을 한 뒤 신호를 알맞게 보낸다</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-809a-80c2-cb09b4138ac5"><li style="list-style-type:disc">AI 모델, 웹앱, 마이크로비트가 어떻게 연결되어 작동하는지 설명하세요.<p class="" dir="auto" id="40d64c32-31d7-80c9-8d93-ec0f541c21d0">AI 모델은 [car] , [human] , [many] 로 나눠진 3개의 클래스를 사람이 없을때 혹은 차량이 있을때는 [car] 클래스로 판단, 보행자가 한명이라도 기다리거나 길을 건너고 있을때는 [human] 클래스로 판단, 사람이 최소 10명 이상 기다리거나 길을 건너고 있는 경우 [many] 클래스로 판단한다.</p><p class="" dir="auto" id="40d64c32-31d7-8067-928f-cb02f454cdb3">웹앱은 해당 AI 모델을 받아서 사진을 업로드 했을때 무슨 클래스로 판단이 되었는지 그리고 그 결과값을 연결된 마이크로비트로 신호를 전송하며 또한 해당 결과에 따른 LED 유무를 예시로 보여주고 전체적으로 무슨 행동이 이루어졌는지에 따른 로그를 보여준다.</p><p class="" dir="auto" id="40d64c32-31d7-804a-9717-ebd3f5fc3ee4">기본적으로 20초에서 0초까지 모든 매트릭스 LED를 각각 0 ~ 20이라는 함수값으로 정해두고 차량 신호등 빨간불은 핀12번 노란불은 핀2번 초록불은 핀13번, 보행자 신호등 빨간불은 핀14번 초록불 15번으로 지정하고 디지털 값 1을 출력해서 해당 신호를 킨다는 함수값 각각 하나랑 디지털 값 0을 출력하여 신호를 끈다는 함수값 각각 하나를 우선 선언한다. 만약 클래스 [car]가 인지가 된다면 차량 신호등 초록불만 키고 보행자 신호등은 빨간불을 킨다. 만약 클래스 [human]이 인지가 된다면 차량신호등이 초록불에서 노란불로 바뀌고 2초(2000ms) 뒤에 빨간불로 바뀌며 보행자 신호등은 초록불로 바뀜과 동시에 10초 카운트다운이 매트릭스에 나타나고 시간이 모두 끝나면 차량 신호등은 초록불로 바뀌고 보행자 신호등은 빨간불로 바뀐다. 만약 클래스 [many]가 인지가 된다면 기본적인 코드와 작동은 클래스[human]과 비슷하지만 카운트 다운이 20초 부터 시작한다는 차이점이 있다.</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-801c-aa47-d3507bfe9ba0"><li style="list-style-type:disc">주요 실행 화면 및 작동 결과를 캡처하여 첨부하세요.</li></ul><p class="" dir="auto" id="40064c32-31d7-8014-b440-f9b78ed5125a">※ 실제 하드웨어 동작은 사진이나 시연 영상 등으로 확인할 수 있도록 합니다.</p><figure class="image" data-notion-image="image%207.png" dir="ltr" id="40d64c32-31d7-807b-a4e4-e067667db877"><a href="assets/image%207.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/image%207.webp" style="width:703.96875px"/></a></figure><p class="" dir="auto" id="40064c32-31d7-800f-b645-d55f86a19dd3">
+</p><h2 class="" dir="auto" id="40064c32-31d7-80af-8843-f5afd740d70d">4. 구현 과정에서 어려웠던 점과 배운 점</h2><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80ae-bf9d-eec9f204c163"><li style="list-style-type:disc">프로젝트 제작 과정에서 어떤 어려움이나 오류가 발생하였나요?<p class="" dir="auto" id="40d64c32-31d7-804f-a159-e390db83fa75">딮러닝 AI에서 올바르게 학습 시켰음에도 다른 결과가 나오는 점과 AI를 학습시키기 위해 유동적으로 움직일수 있는 모델과 자료가 부족했던 점이 좀 어려웠다. 그리고 딮러닝 AI의 클래스 이름을 영어가 아닌 한국어로 적어서 통신에 문제가 오류가 생겼었다.</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-800b-9a5e-cfb6e6d313a2"><li style="list-style-type:disc">오류를 해결하기 위해 어떤 방법을 시도하였나요?<p class="" dir="auto" id="40d64c32-31d7-8062-b771-e35b6b20d395">이를 해결하기 위해 직접 “팅커캐드”라는 웹 3D 모델링을 이용하여 아주 간단한 횡단보도 및 자동차와 보행자 모델을 만들어서 유동적으로 움직이며 자료를 얻었고 원하는 결과가 안 나올때마다 새로운 변수를 준 사진을 찍고 다시 학습시켜서 반복적이고 많은 자료의 양으로 높은 결과값을 이끌어냈다. 또한 딮러닝 AI의 클래스 이름을 한국어에서 영어로 바꾸고 그에 맞춰 웹사이트와 코드또한 다 바꿔서 통신이 원활하고 오류없이 잘 전달되도록 했다.</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80d8-946b-c02fd6a433be"><li style="list-style-type:disc">AI가 생성한 코드에서 직접 수정하거나 개선한 부분이 있나요?<p class="" dir="auto" id="40d64c32-31d7-804a-a7a9-d6ea5fd56546">코드를 직접적으로 수정하기 보단 AI가 코드를 만들어주고 내가 정하지 않은 노란불과 빨간불 사이의 딜레이가 몇 ms인지 몰랐는데 직접 코드를 뜯어서 신호등의 색을 조절하는 코드를 찾고 자바스크립트에서의 딜레이 함수는 코드의 제일 뒤에 ~~ms); 을 쓴다는 것을 찾고 이에 해당되는 코드를 찾아서 노란불이 2000ms의 딜레이를 가짐을 알고 이를 블럭코딩을 할때 사용하여 웹사이트와 실제 결과물이 같은 결과를 보여주게 했다.  </p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-809d-857a-ff3b46ea7f2b"><li style="list-style-type:disc">프로젝트를 구현하면서 새롭게 알게 된 사실이나 기술은 무엇인가요?<p class="" dir="auto" id="40d64c32-31d7-80fc-86e1-f34ed1f95bf9">딮러닝 AI가 생각보다 더 많고 다양한 자료를 주어야 높은 결과값을 이끌어낸다는 것을 알았으며 웹 앱을 통해서 AI 모델을 받고 신호를 외부 보드로 보내어 여러 모듈을 조절할수 있는것을 알았다</p></li></ul><p class="" dir="auto" id="40064c32-31d7-8086-9515-c499439e8f9c">※ 가능하다면 오류 화면, 수정한 코드, 해결 전후 결과를 함께 제시하세요.</p><p class="" dir="auto" id="41264c32-31d7-8062-b33d-f7c41e4b3ec7">가장 큰 오류로 클래스의 이름문제는 이와 같이 변경하였다</p><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_231229.png" dir="ltr" id="41264c32-31d7-807f-bfa8-e5dc8233495c"><a href="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_231229.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_231229.webp" style="width:703.96875px"/></a></figure><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_231236.png" dir="ltr" id="41264c32-31d7-80d6-ae7a-feff1b76a8c8"><a href="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_231236.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_231236.webp" style="width:703.96875px"/></a></figure><p class="" dir="auto" id="40064c32-31d7-80a7-b1dc-e898040266f0">
+</p><p class="" dir="auto" id="40064c32-31d7-8006-8860-fcc001a83763">
+</p><p class="" dir="auto" id="41264c32-31d7-8050-bda5-ffb5a35737aa">그리고 코드에선 노란불을 끄고 빨간불을 키는 코드에서 2000); 을 찾았다</p><figure class="image" data-notion-image="image%208.png" dir="ltr" id="41264c32-31d7-8085-98e9-dbf33c6dfce4"><a href="assets/image%208.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/image%208.webp" style="width:703.984375px"/></a></figure><p class="" dir="auto" id="40064c32-31d7-80af-9da8-ee32ce96f041">
+</p><h2 class="" dir="auto" id="40064c32-31d7-8079-b1e3-e24c04245a2e">5. 완성 후 평가 및 개선</h2><p class="" dir="auto" id="40064c32-31d7-8005-8f29-d9bcd660ed95">완성된 프로젝트를 직접 테스트하고 평가한 결과는 어떠했나요?</p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-804a-b884-f4fb99e1156b"><li style="list-style-type:disc">처음 계획했던 주요 기능들이 정상적으로 작동하였나요?<p class="" dir="auto" id="40d64c32-31d7-807a-9b53-edf1dfa6e96f">처음 계획했던대로 진행이 되진 않았지만 추후 7세그먼트를 마이크로비트 자체 매트릭스로 숫자를 표시하는걸로 계획을 바꾸고 코드도 바꾼 결과로 주요 기능이 잘 작동하는것을 볼 수 있었다.</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8099-9d6f-f9fa5c12aa75"><li style="list-style-type:disc">AI 인식 및 웹앱과 마이크로비트의 연동은 정상적으로 이루어졌나요?<p class="" dir="auto" id="40d64c32-31d7-8006-b61d-c3074aa846d0">이미지를 업로드 하였을때 링크로 넣은 AI 모델이 알맞게 인식하여 올바른 클래스를 도출하고 그에 맞는 신호가 전달되는 것을 확인할수 있었으며 마이크로비트 연결 버튼을 눌렀을때 연결이 올바르게 된다.</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-803c-9e73-e44325d597ad"><li style="list-style-type:disc">실제 사용했을 때 불편하거나 개선이 필요한 부분은 무엇이었나요?<p class="" dir="auto" id="40d64c32-31d7-80e8-a7ac-cc96a678545d">사용하다보니 실제 작동에는 개선의 필요성이 크게 안 느껴졌지만 코드에서의 개선의 필요성은 크게 느껴졌는데 무슨 핀이 무슨 불이고 매트릭스를 10부터 9까지 하나하나 직접 하기엔 코드가 너무 길어졌기에 이 점에서 개선이 필요하다고 느꼈다.</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80bb-91de-f47865243595"><li style="list-style-type:disc">문제를 해결하기 위해 어느 정도 효과가 있었나요?<p class="" dir="auto" id="40d64c32-31d7-8093-b25a-e219549baba8">이 프로젝트는 사람이 없을때는 계속 차량 신호를 주어 차량의 정체를 막고 사람이 있을때 바로 신호가 들어오게 하여 운전자와 보행자의 불편함을 최대로 줄였고 상황에 맞춰서 활동한다는 점에서 신호등을 효율적으로 사용할수는 없을까 라는 문제를 불편함을 해결하는 부분에서 효과가 있었다고 생각한다.</p></li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80f6-ac4d-d08344ca6b9e"><li style="list-style-type:disc">개선한 부분이 있다면 개선 전후 결과를 비교하여 설명하세요.<p class="" dir="auto" id="41264c32-31d7-8062-a7e2-d8332d8d83fd">우선 코드에서 핀 번호를 그냥 바로 하는것이 아닌 각각 함수와 그에 맞는 이름을 넣어서 무슨 불을 껏다 키는데 직관적으로 확인할수있게 하였으며 또한 7세그먼트에서 자체 매트릭스로 숫자를 표현하는것 또한 같이 각각 함수로 나누고 카운트도 함수로 나누어 10초 카운트를 매트릭스 코드 10개를 이어붙이는게 아닌 각 초에 맞는 함수값을 이어 붙인 하나의 함수값으로 함축하였다</p></li></ul><p class="" dir="auto" id="40064c32-31d7-8030-9595-f4a62a146358">※ 단순히 '잘 작동하였다'라고 작성하지 않고 실제 테스트 결과를 근거로 작성하세요.</p><p class="" dir="auto" id="41264c32-31d7-8072-a385-f4fe82214bb1">기존 코드는 이런식으로 핀 번호가 바로 있어서 확인하기 어려웠지만</p><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-04_014304.png" dir="ltr" id="41264c32-31d7-8098-a280-c515cbbfd415"><a href="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-04_014304.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-04_014304.webp" style="width:336px"/></a></figure><p class="" dir="auto" id="40064c32-31d7-80da-ad1f-eaad06bbe843">추후에 바꾼 버전은 이런식으로 각각 함수로 나누어 확인하기 쉽다</p><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224829.png" dir="ltr" id="41264c32-31d7-80a7-bc6b-e470ae5a6230"><a href="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224829.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224829.webp" style="width:432px"/></a></figure><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224833.png" dir="ltr" id="41264c32-31d7-8039-a631-e67faf029557"><a href="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224833.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224833.webp" style="width:432px"/></a></figure><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224841.png" dir="ltr" id="41264c32-31d7-8075-8f70-c81652bed384"><a href="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224841.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224841.webp" style="width:432px"/></a></figure><figure class="image" data-notion-image="%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224853.png" dir="ltr" id="41264c32-31d7-8083-977a-f969ba325ae7"><a href="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224853.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2026-11-08_224853.webp" style="width:432px"/></a></figure><p class="" dir="auto" id="41264c32-31d7-8047-8afa-d50ed38aaefb">
+</p><h2 class="" dir="auto" id="40064c32-31d7-80e7-bd7b-efc180c37cc3">6. 문제해결 프로젝트를 진행하면서 느낀 점</h2><p class="" dir="auto" id="40064c32-31d7-80cb-984d-cf1f2ec97778">문제해결 프로젝트를 진행하면서 느낀 점을 구체적으로 작성하세요.</p><p class="" dir="auto" id="40064c32-31d7-8076-932d-f898860ccb36">특히 각 과정에서 스스로 던졌던 핵심적인 질문과 그 질문을 해결한 경험을 포함하세요.</p><p class="" dir="auto" id="40d64c32-31d7-8039-831d-d16ef2d3892f">
+</p><p class="" dir="auto" id="40d64c32-31d7-80d9-887c-f6cd30ea8eca">이번 프로젝트를 진행하면서 평소에는 느끼지 못했지만 사회의 시스템이나 여러 구조들이 모두 편의를 깊게 고려해서 만들어져 우리가 느끼진 못해도 수많은 편의 속에서 살아가고 있었다는 것을 느꼇고 초반에는 옷의 변색을 문제 삼아서 PMI를 진행하고 AI 딮러닝 학습까지 시켰지만 눈으로도 구분하기 힘든 옷의 재질을 단순 사진을 찍음으로써 재질을 판단하고 클래스를 구분하는건 AI에게 적절하지 않다고 생각하여 다른 우리 주변의 문제점중 하나인 신호등을 조금 더 효율적으로 사용할수는 없을까라는 문제를 골랐고 신호등의 효율을 PMI를 할때 사람들의 편의 부분, 전기세 부분, 공동체 다양성 부분으로 나눠서 PMI를 진행하고 3가지중 해결책중에서 무엇이 가장 문제와 연관성이 있고 실현 가능성이 있으며 또한 정말로 내가 직접 표현할수 있는지를 고려해서 사람들의 편의 부분의 해결책을 골랐고 무슨 기능을 넣어야 문제와 편의 둘다 해결할수 있을지를 생각하고 스마트 신호등이라는 간단한 이름과 신호를 기다리는것이 보행자와 운전자의 가장 큰 불편함임을 경험한 기억을 토대로 고려하고 보행자와 운전자의 혼잡도에 따라 신호가 바뀌는 신호등을 도출해냈고 티처블 머신을 통한 딮러닝 AI를 다루며 자료의 중요성을 느꼇고 웹앱을 다루며 복잡한 프로그램이 없어도 충분히 신호를 전달할수 있다는 점을 알고 항상 프로그램만을 고집하는 것이 아닌 사람들의 편의성과 접근성을 생각하여 가끔씩은 웹앱을 사용하는것도 괜찮을거라는 생각을 하였으며 기존에 문제가 되었던 부분들을 다시 생각해가보며 고치고 또한 코드의 직관성을 생각하여 하나하나 따로 구분하는 과정을 걸쳐 다시 코드를 보았을때 전에 비해서 바로 알아보기 쉬워서 코드가 직관적이면 알아보기 좋으며 블럭코딩이 아닌 줄 코딩에서 흔히 #을 씀으로써 사용하는 주석이 얼마나 중요한 역할을 하고있는지 깨달았다. 이러한 수정과 개선의 과정은 단순 실패를 한 순간에서 포기하지 않고 다시 한번 일어서 이 코드를 완성하고자는 의지를 불태우게 만들어주는 새로운 불꽃을 피워내 좀 더 확실하고 안전하며 제대로 작동하는 완성본을 만드는 자기평가와 또 다른 고뇌의 시간이였고 이를 함으로써 사람들이 왜 단순한것도 계속해서 개선(경량화, 최적화)를 하는지 알게되었고 직접적으로 나의 실력또한 계속 향상하고있는걸 볼 수 있던 시간이였다. 이번 프로젝트는 단순 주변 문제를 해결하는것이 아닌 나의 문제 해결력을 키우는 활동이자 특히 우리 사회에서 얼마나 편의를 누리고 사는지 깨닳게 되는 활동이였으며 추후 기계공학을 전공하고 무조건 로봇이나 공학 부분이 아닌 사회 부분으로도 진출할수 있음을 느꼈고 날씨와 시간또한 고려한 개선된 스마트 신호등을 다시 한번 직접 구현을 해보고도 싶다.</p><p class="" dir="auto" id="40d64c32-31d7-800a-a49a-d1cafe1f4006">
+</p><p class="" dir="auto" id="40064c32-31d7-801c-9c5a-c7f95e080466">예시:</p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8019-a307-d3c1a7bf1789"><li style="list-style-type:disc">"이 문제를 다른 방법으로 해결해 보면 어떨까?"</li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8012-8169-c0397ba6386c"><li style="list-style-type:disc">"AI가 잘못 인식하는 상황은 어떻게 해결할 수 있을까?"</li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8039-a725-d9a5a8b0b141"><li style="list-style-type:disc">"이 기능을 구현하기 위해서는 어떤 코드가 추가되어야 할까?"</li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8017-8bfc-f32ea87feb35"><li style="list-style-type:disc">"웹앱과 마이크로비트 사이에 데이터가 제대로 전달되고 있을까?"</li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80fc-9ceb-cc2b191e331a"><li style="list-style-type:disc">"실제로 사용했을 때 불편한 부분은 없을까?"</li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-807d-9332-caf1e15f95cb"><li style="list-style-type:disc">"AI가 만들어 준 코드가 내가 의도한 기능을 정확하게 구현하고 있을까?"</li></ul><p class="" dir="auto" id="40064c32-31d7-8061-ae19-fe5ad335b457">
+</p><p class="" dir="auto" id="40064c32-31d7-8048-9e2e-fb3412139c00">
+</p><h2 class="" dir="auto" id="40064c32-31d7-809a-a276-eec0e2286790">7. 최종 프로젝트 자료 제출</h2><p class="" dir="auto" id="40064c32-31d7-8072-b039-c2261d0e023d">다음 자료를 정리하여 제출하세요.</p><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80bf-9098-ec16e76ae307"><li style="list-style-type:disc">본인이 제작한 캔바 화이트보드 링크</li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-8071-8a7b-d304851284b2"><li style="list-style-type:disc">최종 완성된 웹앱 배포 링크</li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-807c-b463-f90fa707feb4"><li style="list-style-type:disc">실제 웹앱 실행 및 마이크로비트 동작을 확인할 수 있는 사진 또는 시연 영상</li></ul><ul class="bulleted-list" dir="auto" id="40064c32-31d7-80d1-8aa0-e8b1e640a33f"><li style="list-style-type:disc">프로젝트의 주요 개발 과정과 결과가 정리된 자료</li></ul><p class="" dir="auto" id="40064c32-31d7-80e4-ac89-dda24b177bbf">※ 캔바 화이트보드의 공유 권한을 확인하세요.</p><p class="" dir="auto" id="40064c32-31d7-80ba-9638-eb90ffcfb4f6">※ 배포된 웹앱 링크도 캔바 화이트보드 안에 포함하세요.</p><p class="" dir="auto" id="40064c32-31d7-80b9-b37f-d3e91f6dd83e">※ 최종 캔바 화이트보드를 본인의 노션 페이지에 임베드하세요.</p><p class="" dir="auto" id="40d64c32-31d7-80e4-aa50-e0dbcedd20c0">
+</p><figure dir="ltr" id="40d64c32-31d7-8094-9eaf-fff314fdc2c8"><div class="source"><a href="https://canva.link/vlrqdcamdazd0pd">https://canva.link/vlrqdcamdazd0pd</a></div></figure><p class="" dir="auto" id="40764c32-31d7-80f2-aaf6-c932569ebdd9">
+</p><figure dir="ltr" id="40d64c32-31d7-809f-8999-d4262f45a9f1"><div class="source"><a href="https://youtu.be/TUnMNwaHdtg">https://youtu.be/TUnMNwaHdtg</a></div></figure><p class="" dir="auto" id="40d64c32-31d7-80e7-a36e-c8d7a261ef6f">이 밑에 올라온 영상은 마이크로비트 실습 영상입니다.</p><figure dir="ltr" id="41264c32-31d7-8054-8f54-e9fbe61f2481"><div class="source"><a href="https://youtu.be/jIpBBWYz3aE">https://youtu.be/jIpBBWYz3aE</a></div></figure><p class="" dir="auto" id="40d64c32-31d7-80a3-b87b-d17f8c6f0a84">
+</p><p class="" dir="auto" id="40764c32-31d7-801f-931e-de0d75443b7a">프롬포트</p><details class="toggle" dir="auto" id="40764c32-31d7-807a-a15a-cc8ece91900a" open=""><summary>23</summary><div class="indented"><h1 class="" dir="auto" id="40764c32-31d7-8070-ada4-d33ac3d38160">AI + 마이크로비트 문제해결 웹앱 제작 프롬프트</h1><p class="" dir="auto" id="40764c32-31d7-809c-bb24-eeb47822daf9">너는 HTML, CSS, JavaScript와 마이크로비트 Web Serial 통신에 능숙한 웹 개발자야.</p><p class="" dir="auto" id="40764c32-31d7-8019-9163-f0b43ae3a912">나는 Teachable Machine으로 학습한 AI 모델과 마이크로비트 V1.5를 연결하여 생활 속 문제를 해결하는 웹앱을 제작하려고 해.</p><p class="" dir="auto" id="40764c32-31d7-80c1-b366-c3db269c309f">아래에 작성한 나의 프로젝트 내용을 바탕으로 실제 실행 가능한 웹앱 전체 코드를 만들어줘.</p><h2 class="" dir="auto" id="40764c32-31d7-80d8-bdd5-f10d3592e434">1. 나의 프로젝트 정보 (학생 작성)</h2><p class="" dir="auto" id="40764c32-31d7-8079-aa13-dc5050d9d36a"><strong>① 프로젝트 이름</strong></p><p class="" dir="auto" id="40764c32-31d7-80ac-8be4-d7a9d0fe5bda">혼잡 감지 스마트 신호등</p><p class="" dir="auto" id="40764c32-31d7-8047-988c-f83544913b89"><strong>② 해결하고 싶은 문제</strong></p><p class="" dir="auto" id="40764c32-31d7-80f3-b49d-daee6178b942">사람이 너무 긴 시간을 신호에 기다리거나 사람이 없어도 보행 신호가 들어와 차량의 정체가 일어나는 일</p><p class="" dir="auto" id="40764c32-31d7-80d0-aa93-f389a6d0b956"><strong>③ 프로젝트의 작동 원리</strong></p><p class="" dir="auto" id="40764c32-31d7-8006-8082-e649f2a966c9">AI가 사진을 보고 횡단보도 앞에 사람이 기다리고 있는지 또 건너고 있는지 확인하여 보행신호를 켜두며 사람의 혼잡도에 맞는 신호의 길이를 준다. 사람이 횡단보도에 없을때는 계속 차량 신호가 들어오도록 한다</p><p class="" dir="auto" id="40764c32-31d7-803d-84e4-c40b173c8142"><strong>④ Teachable Machine AI 학습 정보</strong></p><ul class="bulleted-list" dir="auto" id="40764c32-31d7-806f-bc92-ecfc7b3a782d"><li style="list-style-type:disc">AI 모델 종류: 이미지 인식</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8075-9365-f0fa54c2365b"><li style="list-style-type:disc">학습한 클래스 이름과 의미:<ul class="bulleted-list" dir="auto" id="40764c32-31d7-80d7-9a16-e343aaae44b3"><li style="list-style-type:circle">[차량만] : [도로에 보행자가 없고 차량만 존재하는 상태]</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8091-a690-f231f8ed6002"><li style="list-style-type:circle">[보행자 존재] : [횡단보도 앞에 사람이 기다리고 있거나 사람이 횡단보도를 건너고 있는 상황]</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-805d-8859-c9fbe05fedfe"><li style="list-style-type:circle">[보행자 다수 존재] : [다수의 보행자가 신호를 기다리거나 다수의 보행자가 횡단보도를 건너고 있는 상황]</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80c5-978a-d6301169833d"><li style="list-style-type:disc">AI 모델 URL: [빈칸으로 두고 직접 URL을 입력할수 있도록 빈칸]</li></ul><p class="" dir="auto" id="40764c32-31d7-807a-949e-e0f2d54b9eba"><strong>⑤ AI 인식 결과에 따른 동작</strong></p><p class="" dir="auto" id="40764c32-31d7-80b7-94a8-e1170dd61132">[차량만] 클래스 인식 → 웹앱에서 차량 신호에는 초록불 보행 신호에는 빨간불 → 마이크로비트에선 차량 신호에 알맞는 LED와 보행 신호에 알맞는 LED 출력</p><p class="" dir="auto" id="40764c32-31d7-8080-a1d0-f4ed52e1c197">[보행자 존재] 클래스 인식 → 웹앱에서 차량 신호는 노란불, 빨간불 순서대로, 보행 신호는 초록신호 → 마이크로비트에선 차량 신호에 노란불이 들어왔다가 순서대로 빨간불이 켜지고 보행자 신호에는 초록불이 켜지며 만약 정해진 신호가 10초정도 남았다면 남은 시간 표시</p><p class="" dir="auto" id="40764c32-31d7-802a-8d0f-e57a0397a928">[보행자 다수 존재] 클래스 인식 → [보행자 존재] 클래스의 동작과 같지만 신호를 좀 더 길게 줌 → [보행자 존재] 클래스의 동작과 같지만 신호를 좀 더 길게 줌</p><p class="" dir="auto" id="40764c32-31d7-802d-91e0-c94ac64c1b86"><strong>⑥ 웹앱에 추가하고 싶은 기능</strong></p><p class="" dir="auto" id="40764c32-31d7-8066-9661-eabfafd66179">[차량 신호와 보행자 신호(총 시간 포함하여)를 보여주는 이미지와 현재 인식 결과]</p><p class="" dir="auto" id="40764c32-31d7-8036-be28-f19c3abbce56"><strong>⑦ 웹앱 디자인</strong></p><p class="" dir="auto" id="40764c32-31d7-800f-b841-e9c0bc7ac524">[깔끔하고 쉬운 디자인]</p><p class="" dir="auto" id="40764c32-31d7-805b-822c-fb93e1576cf8"><strong>⑧ 사용하는 마이크로비트 장치</strong></p><p class="" dir="auto" id="40764c32-31d7-8059-9ac5-c4115d140340">[마이크로비트 , 외부 LED , 7세그먼트 4칸]</p><hr dir="auto" id="40764c32-31d7-8091-95b7-d98bb643bf0f"/><h2 class="" dir="auto" id="40764c32-31d7-80f0-bde7-c02374fb8baa">2. 공통 개발 조건 (수정하지 마세요)</h2><h3 class="" dir="auto" id="40764c32-31d7-80a9-807e-e32629a247f5">기본 개발 환경</h3><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80ac-81b9-c65c2659b65c"><li style="list-style-type:disc">HTML, CSS, JavaScript를 사용해 제작한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8022-a34b-fdfbb675ea96"><li style="list-style-type:disc">웹앱은 <code>index.html</code> 파일 하나로 실행할 수 있도록 작성한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80d4-9590-e44628736460"><li style="list-style-type:disc">별도의 백엔드 서버나 데이터베이스 없이 작동하도록 한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8099-ba79-f107bac9dae8"><li style="list-style-type:disc">크롬 브라우저에서 사용할 수 있도록 한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-802c-af62-f598af32d295"><li style="list-style-type:disc">Netlify 등의 HTTPS 웹 호스팅 환경에 배포할 수 있도록 작성한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8078-8d0d-c3906b65edba"><li style="list-style-type:disc">모바일보다 노트북·데스크톱 사용 환경을 우선 고려한다.</li></ul><h3 class="" dir="auto" id="40764c32-31d7-80fb-90f2-fba26db10394">AI 모델 연동</h3><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80f1-8ef4-d17203e5d0e6"><li style="list-style-type:disc">Google Teachable Machine에서 학습한 모델을 불러오는 기능을 구현한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-805e-a244-c5d62c702d1a"><li style="list-style-type:disc">학생이 모델 URL을 웹앱에 입력할 수 있도록 한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8074-bb43-f1b5065dce26"><li style="list-style-type:disc">학습한 클래스 이름과 각 클래스의 인식 확률을 표시한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8048-8ae4-e55f47039506"><li style="list-style-type:disc">인식 신뢰도 기준을 조절할 수 있도록 한다. 기본값은 80%로 한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8011-a2c8-d475b0069a8d"><li style="list-style-type:disc">기준에 미달하면 마이크로비트로 제어 명령을 전송하지 않는다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8009-9f23-d41ef7d2e58a"><li style="list-style-type:disc">AI 모델에서 학습한 클래스 이름을 임의로 변경하거나 대문자로 변환하지 않는다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80c6-9aa9-deea87c888e1"><li style="list-style-type:disc">클래스 이름과 물품 이름을 고정하지 않는다.</li></ul><h3 class="" dir="auto" id="40764c32-31d7-80d8-806d-d431c4fdd353">입력 방식</h3><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80ab-b3bf-ce4637cd0c72"><li style="list-style-type:disc">이미지 인식 모델인 경우 다음 두 가지 입력 방식을 지원한다.<ol class="numbered-list" dir="auto" id="40764c32-31d7-8003-b38a-d649d227160a" start="1" type="1"><li>이미지 업로드: JPG, PNG 등의 파일을 선택하여 분석한다.</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-8062-a829-dc5650d9058c" start="2" type="1"><li>실시간 카메라: 카메라 영상을 이용하여 연속으로 분석한다.</li></ol></li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80ea-8a8c-e0818d328323"><li style="list-style-type:disc">카메라가 없는 컴퓨터에서도 이미지 업로드 모드로 정상 작동해야 한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80f9-9d72-dd6e75134311"><li style="list-style-type:disc">카메라와 이미지 업로드는 화면에서 선택할 수 있도록 한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8063-b33b-ebda3bbfcbea"><li style="list-style-type:disc">이미지 업로드 모드에서는 분석 버튼을 눌러 한 번만 판단한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80b3-b559-dea319c24085"><li style="list-style-type:disc">실시간 카메라 모드에서는 반복 인식하되 동일 명령이 계속 전송되지 않도록 한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8038-81d3-ecedaf2e5068"><li style="list-style-type:disc">다른 모드로 전환하거나 인식을 중지하면 카메라 자원을 해제한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-803b-94bb-e67b611f21c5"><li style="list-style-type:disc">소리 인식 모델인 경우 Teachable Machine 오디오 모델에 맞는 라이브러리와 마이크 입력을 사용한다. 이미지 모델용 API를 소리 모델에 사용하지 않는다.</li></ul><h3 class="" dir="auto" id="40764c32-31d7-80e6-9d12-f9e9b202b6a3">마이크로비트 Web Serial 통신</h3><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80a3-9918-ca26fee2a0a3"><li style="list-style-type:disc">마이크로비트 V1.5와 USB로 연결한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8033-9b2e-f3997107cfe1"><li style="list-style-type:disc">브라우저의 Web Serial API를 사용한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80ae-8d9d-fa198aae88f3"><li style="list-style-type:disc">시리얼 통신 속도는 115200bps로 통일한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8048-b931-f9cca80558f1"><li style="list-style-type:disc">사용자가 버튼을 클릭했을 때 시리얼 포트를 선택하고 연결하도록 한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80f0-a9d0-ceca4d4f9441"><li style="list-style-type:disc">연결 상태와 전송 상태를 화면에 표시한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80e3-8cc0-ea179d7233f6"><li style="list-style-type:disc">AI가 판단한 클래스 이름을 그대로 UTF-8 문자열로 전송한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8018-bd79-f8c090753bb1"><li style="list-style-type:disc">명령의 끝에는 줄바꿈 문자 <code>\n</code>을 추가한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80c2-bdbc-fc785a60ced0"><li style="list-style-type:disc">예를 들어 AI가 <code>a</code>를 인식하면 <code>a\n</code>, <code>plastic</code>을 인식하면 <code>plastic\n</code>을 전송한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-805d-9c71-eb7505906e70"><li style="list-style-type:disc">임의로 A, B, C 같은 코드로 변환하거나 물품 종류를 고정하지 않는다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8044-9616-c385f12b0fcb"><li style="list-style-type:disc">카메라 모드에서 동일한 인식 결과가 반복되면 명령을 계속 보내지 않도록 안정화 조건과 재전송 제한을 구현한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80e4-85ab-c3219ec10c71"><li style="list-style-type:disc">시리얼 전송 중 오류가 발생해도 웹앱이 멈추지 않도록 예외 처리를 한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80d5-93e2-d35e8c1f306b"><li style="list-style-type:disc">USB 연결을 해제하거나 포트가 끊어졌을 때 상태를 갱신한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8089-8ebd-cb2a5df78537"><li style="list-style-type:disc">AI 인식 없이도 통신을 확인할 수 있도록 클래스별 수동 전송 버튼을 제공한다.</li></ul><h3 class="" dir="auto" id="40764c32-31d7-8012-b2d1-ff74adb3db50">사용자 화면 구성</h3><p class="" dir="auto" id="40764c32-31d7-80a5-a66a-d1b4db4e621a">다음 기능은 반드시 포함한다.</p><ol class="numbered-list" dir="auto" id="40764c32-31d7-80a1-9fcb-e66cfcbb451f" start="1" type="1"><li>프로젝트 제목과 간단한 설명</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-8032-b3e3-d1f583293d3d" start="2" type="1"><li>AI 모델 URL 입력 및 모델 불러오기</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-8012-9a39-df0df49bda9c" start="3" type="1"><li>이미지 업로드 또는 카메라 등 입력 방식 선택</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-80d4-92c1-db6af7bf20de" start="4" type="1"><li>AI 분석 화면</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-806c-8b77-ee356925b829" start="5" type="1"><li>클래스별 인식 확률 표시</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-804d-ae2d-e8667e5056ce" start="6" type="1"><li>현재 AI 판단 결과 표시</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-8097-9c4a-e49a0e28e666" start="7" type="1"><li>인식 신뢰도 설정</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-80b0-a2a2-feb8c28603d5" start="8" type="1"><li>마이크로비트 USB 시리얼 연결 및 해제</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-8043-a0e3-fef04122873d" start="9" type="1"><li>마이크로비트 수동 전송 시험</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="40764c32-31d7-80b9-931d-d131e1e10ea5" start="10" type="1"><li>프로젝트에 필요한 추가 기능</li></ol><h3 class="" dir="auto" id="40764c32-31d7-8071-bb84-f4aa43c6fa2f">마이크로비트 MakeCode 코드</h3><p class="" dir="auto" id="40764c32-31d7-8043-ac42-fd0ed71179af">웹앱 코드와 함께 마이크로비트 V1.5용 MakeCode JavaScript 코드도 작성한다.</p><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8009-abf0-f9acac8ee8eb"><li style="list-style-type:disc">MakeCode JavaScript 편집기에 붙여넣을 수 있도록 작성한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8070-a77e-d84f7d11f64c"><li style="list-style-type:disc">시리얼 통신 속도는 115200bps로 설정한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-809d-b5d3-f801d3fee1cb"><li style="list-style-type:disc">줄바꿈 문자로 구분되는 문자열을 수신한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8037-88cf-d075f61a099b"><li style="list-style-type:disc">클래스 이름을 웹앱에서 전송한 그대로 처리한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8022-8554-f21f09d34bf4"><li style="list-style-type:disc">학생이 작성한 클래스별 동작 조건을 구현한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80f2-848c-cc7af26038fc"><li style="list-style-type:disc">사용하지 않는 부품이나 기능을 임의로 추가하지 않는다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-807f-bd23-cc7d26636b45"><li style="list-style-type:disc">서보모터나 외부 부품이 필요하면 연결 핀과 외부 전원 필요 여부를 설명한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8017-9880-e49f4ebd035a"><li style="list-style-type:disc">마이크로비트 V1.5에서 지원하지 않는 기능을 사용하지 않는다.</li></ul><hr dir="auto" id="40764c32-31d7-80e2-b327-c5158884eb92"/><h2 class="" dir="auto" id="40764c32-31d7-8062-b7f0-c02d80ffa878">3. 코드 작성 및 검증 조건</h2><ul class="bulleted-list" dir="auto" id="40764c32-31d7-805c-804a-dc3110bb6eec"><li style="list-style-type:disc">실제 실행할 수 있는 완성된 코드를 작성한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8013-9701-d17a6f47b6cb"><li style="list-style-type:disc">HTML, CSS, JavaScript를 빠짐없이 포함한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-80b2-847f-ff5cd4c1b158"><li style="list-style-type:disc">Teachable Machine 라이브러리 경로가 올바른지 확인한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8046-b96e-cf3b2c03c6aa"><li style="list-style-type:disc">이미지 인식과 소리 인식에 적절한 라이브러리를 구분해서 사용한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8007-ad0d-fdcff03c1e6e"><li style="list-style-type:disc">브라우저에서 발생할 수 있는 비동기 처리 오류를 방지한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-803a-bd35-deb54929450d"><li style="list-style-type:disc">웹시리얼 송수신 형식이 MakeCode 코드와 정확히 일치하도록 작성한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-802e-8c90-fbec9f4789e8"><li style="list-style-type:disc">정의되지 않은 변수나 함수가 없는지 점검한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8084-934c-e320eeb03922"><li style="list-style-type:disc">모델 로드 실패, 카메라 접근 실패, USB 연결 실패에 대한 오류 안내를 제공한다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-802d-80ec-fc26ab50a124"><li style="list-style-type:disc">실제 확인하지 않은 하드웨어 작동을 검증 완료했다고 주장하지 않는다.</li></ul><ul class="bulleted-list" dir="auto" id="40764c32-31d7-8060-bf0c-d1908e343d3e"><li style="list-style-type:disc">실행에 필요한 라이브러리는 CDN으로 불러올 수 있으며, 프로젝트 코드 자체는 하나의 HTML 파일로 작성한다.</li></ul><h2 class="" dir="auto" id="40764c32-31d7-8008-a13a-e42ee8fc351a">4. 최종 결과물</h2><p class="" dir="auto" id="40764c32-31d7-80af-ba65-f48a9b963472">다음 순서로 결과를 제공해줘.</p><ol class="numbered-list" dir="auto" id="40764c32-31d7-80b1-8c6c-f7bcf6937463" start="1" type="1"><li>프로젝트의 전체 작동 원리</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-80c6-9f93-dfc264319335" start="2" type="1"><li>웹앱 전체 <code>index.html</code> 코드</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-80a1-a0e0-cabe3602984f" start="3" type="1"><li>마이크로비트 V1.5 MakeCode JavaScript 전체 코드</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-8054-97f2-f99140fa7d1c" start="4" type="1"><li>마이크로비트 외부 부품 연결 방법(필요한 경우)</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-80d9-ac7a-f9d75922ddb4" start="5" type="1"><li>Teachable Machine 모델 연결 방법</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-801b-ac46-cf6abcfe5309" start="6" type="1"><li>Netlify 배포 및 Web Serial 연결 방법</li></ol><ol class="numbered-list" dir="auto" id="40764c32-31d7-808a-a5fc-dcef660d6aef" start="7" type="1"><li>정상 작동 여부를 확인할 수 있는 테스트 절차</li></ol><p class="" dir="auto" id="40764c32-31d7-80a3-baca-c7f67621cfab">코드를 일부 생략하거나 '기존 코드와 동일'이라고 작성하지 말고, 학생이 그대로 복사하여 실행할 수 있도록 전체 코드를 작성해줘.</p><p class="" dir="auto" id="40764c32-31d7-80f7-b437-e0932abb5c61">단, 프로젝트의 필수 정보가 부족해 구현할 수 없다면 코드를 임의로 작성하지 말고 먼저 필요한 정보를 질문해줘.</p></div></details><p class="" dir="auto" id="40d64c32-31d7-8063-aae3-c61963971c40">티처블머신</p><p class="" dir="auto" id="40d64c32-31d7-80b1-89a8-ed2401c9ca0e"><a href="https://teachablemachine.withgoogle.com/models/iisvvT4vt/">https://teachablemachine.withgoogle.com/models/iisvvT4vt/</a></p><p class="" dir="auto" id="40d64c32-31d7-80f3-8925-cf15ef133af5">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span><footer class="page-footer"><span>PORTFOLIO ARCHIVE</span><a href="index.html">홈으로 돌아가기 ↑</a></footer><div aria-hidden="true" class="lightbox" id="lightbox"><button aria-label="닫기" class="lightbox-close">×</button><img alt="확대 이미지"/></div><script src="site.js"></script></body></html>

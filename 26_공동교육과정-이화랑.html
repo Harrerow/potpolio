@@ -1,0 +1,829 @@
+<html><head><meta charset="utf-8"/><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>26_공동교육과정 이화랑 | Portfolio</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="style.css" rel="stylesheet"/></head><body class="notion-page"><header class="sitebar"><a class="brand" href="index.html">PORTFOLIO<span> / ARCHIVE</span></a><a class="back" href="index.html">← 전체 프로젝트</a></header><article class="page sans" id="31964c32-31d7-80e2-b362-eaaff613cab1"><header><h1 class="page-title" dir="auto">26_공동교육과정 이화랑</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="42564c32-31d7-8013-bffd-da9fbca070ab">
+</p><h3 class="" dir="auto" id="42564c32-31d7-807b-9923-f3f1aa1e4d29">11/27</h3><h3 class="" dir="auto" id="42564c32-31d7-8001-b041-cc467451de86">11/27</h3><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-background="gray_background" data-notion-callout-icon="💡" dir="ltr" id="42564c32-31d7-8089-9f40-ce18a3667339" style="white-space:pre-wrap;display:flex"><div style="font-size:1.5em"><span class="icon" data-emoji="💡"></span></div><div style="width:100%"><ul class="bulleted-list" dir="auto" id="4c364c32-31d7-8230-ac68-01cd1965352e"><li style="list-style-type:disc">오늘은 앱스스크립트&amp;스프레드시트를 활용해서 조금 더 실용적인 예제를 만들어보겠습니다~</li></ul><ul class="bulleted-list" dir="auto" id="01864c32-31d7-833e-ab61-816e4fe5b668"><li style="list-style-type:disc">본인 노션에 과제 수행 후 정리하기 (다음주 종강입니다 힘내요 ^^)</li></ul><details class="toggle" dir="auto" id="1a264c32-31d7-82a4-a404-818cc2b2132f" open=""><summary>과제</summary><div class="indented"><p class="" dir="auto" id="2cd64c32-31d7-83f5-acf0-01105da56628"><a href="https://youtu.be/g92ojgHRjg4">https://youtu.be/g92ojgHRjg4</a></p><p class="" dir="auto" id="59064c32-31d7-83b8-9426-818a432b1fba"><a href="https://youtu.be/_uNp5TOwdyo">https://youtu.be/_uNp5TOwdyo</a></p><figure class="link-to-page" id="25f64c32-31d7-8257-bdc2-81e4f7d01d96"><a data-notion-page-id="25f64c32-31d7-8257-bdc2-81e4f7d01d96" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="앱스스크립트.html">앱스스크립트</a></figure></div></details></div></aside><p class="" dir="auto" id="42564c32-31d7-80c1-8bf0-e9b0a09f5fe9">
+</p><p class="" dir="auto" id="42564c32-31d7-80b0-bb89-f8b2cd1ed6a0">
+</p><p class="" dir="auto" id="41464c32-31d7-8080-977a-f55cfc9920b6">
+</p><p class="" dir="auto" id="41464c32-31d7-8060-83d3-c7b5061496cc">
+</p><p class="" dir="auto" id="41464c32-31d7-8011-9c28-f0f0f291f446">공동교육과정(로봇 소프트웨어개발)을 이수함. 실생활의 문제를 공학적 관점에서 분석하고 인공지능과 하드웨어 기술을 융합하여 해결하는 능력이 돋보이는 학생임. 첫번째 프로젝트에서는 수행평가 정보 전달의 불편함을 해결하고자 일정 공유 웹앱을 개발함. PMI 기법으로 아이디어의 실현 가능성과 부작용을 비교하고, 수행평가 등록 및 수정, 과목별 검색, 일정 알림 기능을 구현함. 실제 사용자 참여가 어려워 가상 데이터로 시연 기능을 구현함. 두 번째 프로젝트에서는 교통 혼잡을 개선하기 위한 인공지능 기반 스마트 신호등을 제작함. 직접 3D 모델링으로 학습 데이터를 제작하고, 이미지 분류 결과에 따라 차량 및 보행자 신호와 대기 시간을 제어함. 학습 데이터의 다양성을 높이고 클래스 이름을 수정하여 인식 및 통신 문제를 개선함. 기능별로 함수를 구분하여 코드의 가독성과 유지보수성을 개선함. 개인연구에서는 아두이노와 음성 재생 모듈, LCD를 활용하여 음악과 가사가 동기화되는 장치를 직접 제작함. 메모리 부족 문제를 해결하기 위해 가사 데이터를 최적화하고 출력 시점을 밀리초 단위로 조정하는 등 뛰어난 구현 역량을 보여줌. 무선 통신 기반 휴대용 음악 재생 장치로 확장하려는 탐구 의지를 보임.</p><p class="" dir="auto" id="3c164c32-31d7-801d-bc06-ea1c79a72d1e">확인햇슴</p><h1 class="" dir="auto" id="3c164c32-31d7-8078-a750-f2c35f4fccfd">1학기</h1><p class="" dir="auto" id="38264c32-31d7-803e-884c-e7f56730e952">
+</p><p class="" dir="auto" id="38264c32-31d7-80ed-bce7-ca0c6a4084c9">물체의 위치를 다각도로 감지하여 해당 방향으로 구동부가 회전하는 자동 추적 장치를 설계함. 거리 측정 장치를 활용하여 단순 거리 인식을 넘어 물체의 위치 각도를 추정하는 방법을 고안하였으며, 제작 과정에서 발생한 신호 충돌과 함수 정의 오류를 스스로 분석하고 수정하며 문제 해결 역량을 발휘함. 특히 반복적인 실패와 디버깅 과정 속에서도 원인을 끝까지 추적하는 끈기와 탐구 태도가 돋보임. 자동차 제작 활동에서는 단순 주행 기능 구현을 넘어 실제 차량에 적용되는 차동기어와 조향장치를 직접 설계하여 적용함. 전후륜 구동축에 동력을 효율적으로 분배하고 회전 시 좌우 바퀴의 속도 차를 보상하는 차동기어의 원리를 이해하여 구현하였으며, 조향장치를 통해 차량의 진행 방향을 제어하는 구조를 완성함. 제작 과정에서 기어 배치, 동력 전달 구조, 조향 메커니즘의 문제로 수차례 설계를 수정하며 최적의 구조를 탐색하였고, 이를 통해 기계 설계와 제어 시스템이 유기적으로 결합되어야 한다고 보고서로 정리함. 또한 기계 요소와 기어비, 토크, 동력 전달 원리를 심도 있게 탐구하며 높은 수준의 기계공학적 이해를 보여주었고, 메카트로닉스와 자동화 시스템 분야로 탐구를 확장하려는 목표 의식이 뚜렷함.</p><p class="" dir="auto" id="38264c32-31d7-80bb-a85a-d3a79e49a211">
+</p><p class="" dir="auto" id="31964c32-31d7-80df-8dd6-f5570dbabbb4"> </p><p class="" dir="auto" id="32764c32-31d7-80bf-a2cc-c1eddaf11bec">
+</p><details class="toggle" dir="auto" id="31964c32-31d7-8096-8074-c5d3948c9fca" open=""><summary>활동</summary><div class="indented"><figure class="link-to-page" id="31964c32-31d7-80da-af79-f7c81f03b0b4"><a data-notion-page-id="31964c32-31d7-80da-af79-f7c81f03b0b4" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="1-링크넣기-실습.html">1. 링크넣기 실습</a></figure><figure class="link-to-page" id="31964c32-31d7-806d-a999-f5a7f0f1f81c"><a data-notion-page-id="31964c32-31d7-806d-a999-f5a7f0f1f81c" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="2-여행계획짜기-실습.html"><span class="icon" data-emoji="🧊"></span>2. 여행계획짜기 실습</a></figure><figure class="link-to-page" id="31964c32-31d7-80e7-947d-d95e3155e671"><a data-notion-page-id="31964c32-31d7-80e7-947d-d95e3155e671" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="1일차-2026-3-4.html">1일차 (2026/3/4)</a></figure><figure class="link-to-page" id="32064c32-31d7-80aa-b3e0-fa83b02072df"><a data-notion-page-id="32064c32-31d7-80aa-b3e0-fa83b02072df" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="2일차-2026-3-11.html">2일차 (2026/3/11)</a></figure><figure class="link-to-page" id="32764c32-31d7-8001-a035-e8df48e76093"><a data-notion-page-id="32764c32-31d7-8001-a035-e8df48e76093" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="3일차-2026-3-18.html">3일차 (2026/3/18)</a></figure><figure class="link-to-page" id="32e64c32-31d7-805e-94b7-e93209c26476"><a data-notion-page-id="32e64c32-31d7-805e-94b7-e93209c26476" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="4일차-2026-3-25.html">4일차 (2026/3/25)</a></figure><figure class="link-to-page" id="33564c32-31d7-807f-98a3-d3dfacff2be0"><a data-notion-page-id="33564c32-31d7-807f-98a3-d3dfacff2be0" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="5일차-2026-4-1.html">5일차 (2026/4/1)</a></figure><figure class="link-to-page" id="34364c32-31d7-80e6-a210-da998913ca9b"><a data-notion-page-id="34364c32-31d7-80e6-a210-da998913ca9b" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="6일차-2026-4-15.html">6일차 (2026/4/15)</a></figure><figure class="link-to-page" id="34a64c32-31d7-8006-ac18-efdffdaf1f54"><a data-notion-page-id="34a64c32-31d7-8006-ac18-efdffdaf1f54" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="7일차-2026-4-22.html">7일차 (2026/4/22)</a></figure><figure class="link-to-page" id="35964c32-31d7-8014-9c61-c72af7e42a1c"><a data-notion-page-id="35964c32-31d7-8014-9c61-c72af7e42a1c" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="8일차-2026-4-29.html">8일차 (2026/4/29)</a></figure><figure class="link-to-page" id="35964c32-31d7-80bc-a6b0-f1c5fb9e860f"><a data-notion-page-id="35964c32-31d7-80bc-a6b0-f1c5fb9e860f" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="9일차-2026-5-6.html">9일차 (2026/5/6)</a></figure><figure class="link-to-page" id="35f64c32-31d7-801d-8246-cc0cc377c9f1"><a data-notion-page-id="35f64c32-31d7-801d-8246-cc0cc377c9f1" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="10일차-2026-5-13.html">10일차 (2026/5/13)</a></figure><figure class="link-to-page" id="36664c32-31d7-8008-9d64-f628980c3be9"><a data-notion-page-id="36664c32-31d7-8008-9d64-f628980c3be9" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="11일차-2026-5-20.html">11일차 (2026/5/20)</a></figure><figure class="link-to-page" id="37464c32-31d7-8075-9074-e93e6b150837"><a data-notion-page-id="37464c32-31d7-8075-9074-e93e6b150837" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="12일차-2026-5-27.html">12일차 (2026/5/27)</a></figure><figure class="link-to-page" id="37464c32-31d7-80eb-a179-ce8fb843a825"><a data-notion-page-id="37464c32-31d7-80eb-a179-ce8fb843a825" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="13일차-2026-6-3.html">13일차 (2026/6/3)</a></figure><p class="" dir="auto" id="37464c32-31d7-80df-9ab5-f1e3b52a3c4d">
+</p><p class="" dir="auto" id="37464c32-31d7-80d3-aeef-dd1a70b9cd2c">
+</p><figure class="link-to-page" id="32764c32-31d7-8077-a972-f71c1250bf78"><a data-notion-page-id="32764c32-31d7-8077-a972-f71c1250bf78" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="SNAKE-GAME.html">SNAKE GAME</a></figure></div></details><p class="" dir="auto" id="3c164c32-31d7-8091-9cf3-f2370c0809de">
+</p><hr dir="auto" id="3c164c32-31d7-80f9-be1c-e43694179248"/><h1 class="" dir="auto" id="3c164c32-31d7-80bf-8d27-e17bf7de63dc">2학기</h1><p class="" dir="auto" id="3c164c32-31d7-80fc-ac87-ca01e345c33f">
+</p><figure class="link-to-page" id="3c164c32-31d7-80db-a103-fcab1cf13d9d"><a data-notion-page-id="3c164c32-31d7-80db-a103-fcab1cf13d9d" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="1일차-2026-8-19.html">1일차 (2026/8/19)</a></figure><figure class="link-to-page" id="3c864c32-31d7-803c-a42d-e96f3ed42a28"><a data-notion-page-id="3c864c32-31d7-803c-a42d-e96f3ed42a28" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="2일차-2026-8-26.html">2일차 (2026/8/26)</a></figure><figure class="link-to-page" id="3cf64c32-31d7-80f6-8f52-e2b42697d326"><a data-notion-page-id="3cf64c32-31d7-80f6-8f52-e2b42697d326" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="3일차-2026-9-2.html">3일차 (2026/9/2)</a></figure><figure class="link-to-page" id="3d664c32-31d7-8071-b922-fd84b6e381c0"><a data-notion-page-id="3d664c32-31d7-8071-b922-fd84b6e381c0" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="4일차-2026-9-9.html">4일차 (2026/9/9)</a></figure><figure class="link-to-page" id="3df64c32-31d7-8008-8a98-e4ce196c1e28"><a data-notion-page-id="3df64c32-31d7-8008-8a98-e4ce196c1e28" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="5일차-2026-9-18.html">5일차 (2026/9/18)</a></figure><figure class="link-to-page" id="3e364c32-31d7-8069-8fb9-df21f6dbda66"><a data-notion-page-id="3e364c32-31d7-8069-8fb9-df21f6dbda66" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="6일차-2026-9-22-1차-수행평가.html">6일차 (2026/9/22) | 1차 수행평가</a></figure><figure class="link-to-page" id="3fb64c32-31d7-8071-b94d-c28c7d22bfb6"><a data-notion-page-id="3fb64c32-31d7-8071-b94d-c28c7d22bfb6" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="7일차-2026-9-30.html">7일차 (2026/9/30)</a></figure><figure class="link-to-page" id="3fb64c32-31d7-80d9-aeb4-eea3e80e7abd"><a data-notion-page-id="3fb64c32-31d7-80d9-aeb4-eea3e80e7abd" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="8일차-2026-10-7.html">8일차 (2026/10/7)</a></figure><figure class="link-to-page" id="3fb64c32-31d7-80de-8da6-d63d9eb93f04"><a data-notion-page-id="3fb64c32-31d7-80de-8da6-d63d9eb93f04" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="9일차-2026-10-16-3차-수행평가.html">9일차 (2026/10/16) | 3차 수행평가</a></figure><figure class="link-to-page" id="40064c32-31d7-8092-a3a3-f4fd309bc0eb"><a data-notion-page-id="40064c32-31d7-8092-a3a3-f4fd309bc0eb" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="10일차-2026-10-21.html">10일차 (2026/10/21)</a></figure><figure class="link-to-page" id="41264c32-31d7-80af-bbfb-ccda1ec251a0"><a data-notion-page-id="41264c32-31d7-80af-bbfb-ccda1ec251a0" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="11일차-2026-10-28.html">11일차 (2026/10/28)</a></figure><figure class="link-to-page" id="41264c32-31d7-8003-8d20-eed027e54f55"><a data-notion-page-id="41264c32-31d7-8003-8d20-eed027e54f55" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="12일차-2026-11-4.html">12일차 (2026/11/4)</a></figure><figure class="link-to-page" id="41264c32-31d7-80f0-90d4-fbc9de45af15"><a data-notion-page-id="41264c32-31d7-80f0-90d4-fbc9de45af15" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="13일차-2026-11-11.html">13일차 (2026/11/11)</a></figure><figure class="link-to-page" id="41c64c32-31d7-80d7-8b36-e3803bd2a90c"><a data-notion-page-id="41c64c32-31d7-80d7-8b36-e3803bd2a90c" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="14일차-2026-11-18.html">14일차 (2026/11/18)</a></figure><p class="" dir="auto" id="41c64c32-31d7-8056-87e1-d6ce5bd7f6b1">
+</p><p class="" dir="auto" id="41264c32-31d7-8021-8e34-fb965e6dc6b9">
+</p><figure class="link-to-page" id="41264c32-31d7-8020-9905-e95a86c676c2"><a data-notion-page-id="41264c32-31d7-8020-9905-e95a86c676c2" data-notion-space-id="3387cef7-1546-4ebd-88df-e182b60863ae" href="개인연구과제.html">개인연구과제</a></figure><p class="" dir="auto" id="41264c32-31d7-8098-9cfe-d4b609c92096">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span><footer class="page-footer"><span>PORTFOLIO ARCHIVE</span><a href="index.html">홈으로 돌아가기 ↑</a></footer><div aria-hidden="true" class="lightbox" id="lightbox"><button aria-label="닫기" class="lightbox-close">×</button><img alt="확대 이미지"/></div><script src="site.js"></script></body></html>

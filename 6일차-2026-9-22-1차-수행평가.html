@@ -1,0 +1,828 @@
+<html><head><meta charset="utf-8"/><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>6일차 (2026/9/22) | 1차 수행평가 | Portfolio</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="style.css" rel="stylesheet"/></head><body class="notion-page"><header class="sitebar"><a class="brand" href="index.html">PORTFOLIO<span> / ARCHIVE</span></a><a class="back" href="index.html">← 전체 프로젝트</a></header><article class="page sans" id="3e364c32-31d7-8069-8fb9-df21f6dbda66"><header><h1 class="page-title" dir="auto">6일차 (2026/9/22) | 1차 수행평가</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="3e364c32-31d7-80af-952c-db8d1d0aa78f">
+</p><h1 class="" dir="auto" id="3e364c32-31d7-80c5-8d82-f16c3cfd0071">1. 문제 정의</h1><ul class="bulleted-list" dir="auto" id="3e364c32-31d7-80c9-a8ef-d5d7bb5b07f9"><li style="list-style-type:disc">학교를 그동안 다니면서 내신만큼이나 목숨을 걸었던 것중의 하나가 수행평가였다. 하지만 일정한 날에 여러번 공지를 주며 보는 정기 시험과는 다르게 수업때 종이로 공지하고 그 종이에 써진 날에 바로 보는 시험이 바로 수행평가인데 주로 해당 종이를 확인을 못해서 준비를 못하거나 종이가 있는건 알아도 사진을 찍지 못해서 정보에 대한 불확실함으로 인하여 수행평가 점수가 낮게 나오는 친구들을 여럿이 봐왔으고 현재 교육 과정에서는 수행평가는 매우 중요한 만큼 어떡하면 수행평가를 좀 더 잘 받을수 있을까 라는 생각을 하였다.</li></ul><p class="" dir="auto" id="3e364c32-31d7-8037-9435-d583d1e0d80d">
+</p><p class="" dir="auto" id="3e364c32-31d7-8000-b18f-e48548f18b1d">
+</p><h1 class="" dir="auto" id="3e364c32-31d7-8092-ae2a-e47dafacd674">2. 아이디어 선정과정중에 등장했던 아이디어들에는 어떤것들이 있었고 어떤 과정을 통해 선정했나요?(구체적으로 제시한 아이디어들, PMI과정들)</h1><ul class="bulleted-list" dir="auto" id="3e364c32-31d7-8015-aab3-c350f4273c61"><li style="list-style-type:disc">전체적으로 세가지의 아이디어를 냈었다. “친구들끼리 수행평가를 서로 도와주는 앱을 만드는것은 어떨까?” 우선 이 아이디어는 PMI를 해보면서 여러번 고뇌를 해본 결과 이러한 어플이 만들어져도 경쟁이 심한 현재 나만 잘 보면 좋은 상황이기에 굳이 남한테 수행평가에 대해 자세히 알려줄 이유도 없을거 같고 그럴 친구들도 많지 않을 뿐더러 잘못하면 컨닝의 위험까지 생길거같아서 배제하였고 “수행평가 점수로 내기를 하는 어플을 만드는건 어떨까?” 라는 아이디어로 해보았는데 이 아이디어는 학생들의 승부욕을 높이고 게임이라는 친숙한 요소로 다가가 학생들의 수행평가 참여율을 좀 더 높을수 있을거라고 생각하였지만 PMI을 하며 단점으로 나온 “승부욕을 너무 불태워 수행평가 중에 방해를 하는 친구가 생길수도 있지 않을까?” 라는 부분은 만약에 일어난다고 하면 서로 사과하는거에 그칠 문제가 아니라 그 반 모든 학생들에게 문제가 생기는 큰 문제가 생길수도 있기도 하고 계약서같은 것도 없이 단순 얘기만으로 정한 뒤에 끝난뒤 말을 바꾸었을때 싸우는 분쟁까지 생각해보아봤을때 리스크가 좀 큰 아이디어라고 생각했고 또한 어차피 이런 내기는 공부에 관심이 없는 학생들보단 항상 1점 차이로 누가누가 이기나하는 기존에 공부를 하는 학생들이 쓰고 공부를 안하던 학생들은 참여를 안할거같아서 배제하였다. 마지막으로 선정한 아이디어는 “학생들 혹은 선생님들이 직접 입력하여 수행평가를 총 정리한 어플이 있으면 어떨까?” 였는데 PMI를 해보며 단점은 정보에 대한 오타나 과의존이고 장점이나 흥미로운 점으로 보았을때 학생들이 수행평가를 까먹거나 확인 못해서 수행평가를 못 보는 일을 크게 줄일수 있을거라 생각하여 적은 단점과 수행평가를 할려는 학생들이 언제든 수행평가 정보를 확인하여 준비할수있는 어플을 만드는것이 위에서 말한 문제인 “수행평가의 점수를 좀 더 잘 받는 방법”에 올바른 서포트 어플이 될 수 있을거라 생각하여 이 아이디어를 골랐다.</li></ul><p class="" dir="auto" id="3e364c32-31d7-8062-bb51-f5b1211b952e">
+</p><h1 class="" dir="auto" id="3e364c32-31d7-8089-82b2-fedb028b7e8b">3. 앱의 주요 요구사항들을 어떻게 기획하였나요?</h1><ul class="bulleted-list" dir="auto" id="3e364c32-31d7-80ed-9316-ccc70f7a0c54"><li style="list-style-type:disc">앱의 주요 요구사항은 수행평가의 정보를 알려주는 앱인걸 생각하고 무슨 기능이 수행평가에 대한 정보를 알려주는 역할을 할 수 있을까 라는 생각을 하고 기획하였으며 기본적으로 수행평가를 앱에 공지할수 있는 기능 , 수행평가에 대한 정보를 확인 할 수 있는 기능 , 수행평가를 분류하여 볼 수 있는 기능 , 그 다음날 수행평가가 있다는 알림 정도의 기능이 있으면 어플이 있는 이상 수행평가를 까먹기를 어려울거라고 생각할 정도로 그리고 보기 편하게 간단한 기능들만 있도록 기획 하였다</li></ul><p class="" dir="auto" id="3e364c32-31d7-804b-b5fa-d7eafa5a7f1d">
+</p><h1 class="" dir="auto" id="3e364c32-31d7-80d4-8cde-c67b39d66346">3-1. 완성된 앱은 어떤 앱인가요?(앱소개, 기능 등)</h1><p class="" dir="auto" id="3e964c32-31d7-8074-8512-c8a28d320bf6">
+</p><p class="" dir="auto" id="3e964c32-31d7-80d9-b60a-c9e79483bcae">수행평가를 공지하고 공지된 수행평가에 대한 정보를 확인 할 수있으며 추가로 수행평가 전날에 알람기능까지 있는 앱이며 구체적인 기능 소개는 아래에 있다</p><p class="" dir="auto" id="3e964c32-31d7-802b-887b-efefafaa25c5">1. 수행평가 공지 및 수정 기능</p><ul class="bulleted-list" dir="auto" id="3e964c32-31d7-80a7-8fe7-fc9722e65287"><li style="list-style-type:disc">수행평가 공지 : 학생 혹은 선생님이 무슨 과목의 수행평가를 자유롭게 공지할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3e964c32-31d7-802a-b7a7-d6c8cd61b25e"><li style="list-style-type:disc">수행평가 수정 : 선생님이 바뀐 일정이나 정보를 수정하기 위해 학생 혹은 전에 선생님이 올린 수행평가를 재 수정 할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3e964c32-31d7-80f2-9384-d4ed87c2d70d"><li style="list-style-type:disc">수행평가 일정 기능 : 무슨 날에 해당 수행평가를 보는지, 어느 기간동안 하는지 정할 수 있음</li></ul><p class="" dir="auto" id="3e964c32-31d7-80dc-942d-e4d1156850c3">2. 수행평가 정보 확인</p><ul class="bulleted-list" dir="auto" id="3e964c32-31d7-80e3-85c3-c62dd67785b5"><li style="list-style-type:disc">수행평가 확인 : 어느 수행평가를 클릭 하였을때 해당 수행평가 알림 종이를 사진 혹은 글로 확인 할 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3e964c32-31d7-800e-96a5-d974141fe301"><li style="list-style-type:disc">수행평가 일정 확인 : 수행평가가 정확히 어느 날 몇 교시에 보는지 연속적으로 본다면 몇 주에 걸쳐서 진행되는지 확인 할 수 있음</li></ul><p class="" dir="auto" id="3e964c32-31d7-80ad-bae1-eaee1ec2a3bc">3. 수행평가 분류 기능</p><ul class="bulleted-list" dir="auto" id="3e964c32-31d7-8014-920e-cdea89aca0af"><li style="list-style-type:disc">과목별 분류 기능 : 한 과목을 선택하면 해당 과목에 해당되는 수행평가들만 구분하여 볼 수 있음</li></ul><ul class="bulleted-list" dir="auto" id="3e964c32-31d7-80f0-9017-f603daf0ba54"><li style="list-style-type:disc">날짜별 분류 기능 : 특정 주나 날을 선택하면 해당되는 수행평가만 볼 수 있음</li></ul><p class="" dir="auto" id="3e964c32-31d7-8064-92b5-cfd1012cf7ee">4. 수행평가 알림 기능</p><ul class="bulleted-list" dir="auto" id="3e964c32-31d7-80dc-a112-e46903842b34"><li style="list-style-type:disc">알림 기능 : 수행평가를 보는 전날에 해당되는 수행평가에 대한 알림이 간다</li></ul><p class="" dir="auto" id="3e964c32-31d7-8092-93ef-e4b7ee240a81">
+</p><h1 class="" dir="auto" id="3e364c32-31d7-80c4-81c0-f02345616777">4. 구현하는 과정에서 어려웠던점, 배웠던점은?</h1><p class="" dir="auto" id="3e364c32-31d7-8024-8f18-ebd7b225448e">구현한 사이트가 직접 선생님과 학생의 참여가 있어야 무조건적으로 돌아가는 앱이라서 오직 가상의 정보만으로 학생과 선생간의 상호작용을 구현할수 있고 또한 알람기능같은 경우는 수행평가를 공지하고 그 다음날까지 기다려야하는 점에서 잠시 오래동안 고민을 했었는데 굳이 그러지 말고 시연을 위한 가상의 자료를 활용하자는 생각을 하여 AI에의 프롬포트에 시연을 할 수 있도록 부탁하여 사이트를 들어가면 기본적으로 등록된 수행평가들이 몇몇개 있고 상단에는 알림 시연 버튼을 추가하여 위에서 말한 기능들을 보여 보여줄수 있도록 하였으며 정식 릴리즈가 아닌 시연을 위한 프로토타입일때 이러한 가상의 예시를 몇 개 추가하여 시연을 하는 방법도 있다는 것을 배웠다</p><h1 class="" dir="auto" id="3e364c32-31d7-80d6-8eb6-ffdfd218ac4c">5. 완성 후 스스로 평가해본 결과 어땠나요?</h1><p class="" dir="auto" id="3e364c32-31d7-80b2-a8b2-f48205435c8b">평소에 뼈저리게 느끼던 문제점을 바탕으로 직접 고뇌하여 그를 해결하는 아이디어를 내고 앱의 구현까지 직접 해가며 우선 AI를 쓰지 않았다는 점을 조금이나마 가산점을 주고 싶고 구현한 앱을 보았을때도 기획한 기능이 모두 구현되어 꽤나 잘 했다고 생각하지만 기능 기획 부분에서 약간의 아이디어를 좀 더 활용하여 특이한 기능을 만들거나 사람의 이목을 끌만한 기능을 좀 더 추가했으면 좋겠고 AI 프롬포트를 쓸때도 짧고 간략하게 말하는 것보단 친구에게 설명하듯이 말하는 점을 고쳐야할거 같다는 평가를 하였다.</p><p class="" dir="auto" id="3e364c32-31d7-80fa-95fd-ca91c458638c">
+</p><h1 class="" dir="auto" id="3e364c32-31d7-8093-9e4c-c297ae7b39a1">6. 문제해결과정프로젝트를 진행하면서 느낀점을 작성해보세요(각 과정에서 어떤 핵심적인 질문들을 했다면 그 질문들을 포함하여 "~이렇게 해보면 어떨까?", "이 기능을 구현하기 위해서는 어떤 코드가 추가되어야 할까?", "실제로 사용했을 때 불편하진 않을까?" 등)</h1><p class="" dir="auto" id="3e364c32-31d7-80a4-8b88-dd8ee05008c1">해당 프로젝트를 진행하면서 항상 학교에 불만은 많았지만 생각보다 시설이 잘 되어있어서 개선을 할만한걸 찾아보니 그렇게 많지 않은걸 느꼇고 앱을 단순히 만들고 끝이 아닌 해당 앱을 만들고 나서 사용을 한 후의 일어나는 일들을 예상하며 고치거나 기능을 없애는 등 기계를 설계할때 효율성을 극대화 시키는 과정을 마치 앱에 적용시켜 하는 듯한 느낌을 느꼇으며 전체적인 프로젝트를 진행시키고 기획시키며 마지막으로 결과물까지 내는 활동을 함 으로써 나중에도 개인 프로젝트를 한다고 할때 이번 활동이 도움이 되어 브레인스토밍이나 기획의 단계에서 큰 도움이 될거 같다는 느낌을 받았다.</p><p class="" dir="auto" id="3e364c32-31d7-804c-bac1-f922c6ed06e0">
+</p><p class="" dir="auto" id="3e364c32-31d7-80c3-86fd-dc413d72643c">
+</p><h1 class="" dir="auto" id="3e364c32-31d7-80ad-a0c8-cbffeb0c6c61">7. 본인 캔바 화이트보드 링크 붙여넣기 해주세요(공유권한 Open 되어있는지 반드시 확인, 웹사이트 배포된 링크도 캔바 보드 안에 포함시키기), 임베드로</h1><figure dir="ltr" id="3e964c32-31d7-80c8-ab8c-de26883d8a29"><div class="source"><a href="https://canva.link/7x54pnpdav09476">https://canva.link/7x54pnpdav09476</a></div></figure><p class="" dir="auto" id="3fd64c32-31d7-805e-a363-c2888f4ccb28">
+</p><p class="" dir="auto" id="3fd64c32-31d7-80aa-9430-e49ee0819ebb">
+</p><p class="" dir="auto" id="3fd64c32-31d7-80b4-a8ed-df0decbc1ab9">
+</p><figure dir="ltr" id="3fd64c32-31d7-802b-9b8e-c9eacc281f8e"><div class="source"><a href="https://youtu.be/_SfU0hsSRZs">https://youtu.be/_SfU0hsSRZs</a></div></figure><p class="" dir="auto" id="3fd64c32-31d7-80af-9e38-dacd893a6ec6">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span><footer class="page-footer"><span>PORTFOLIO ARCHIVE</span><a href="index.html">홈으로 돌아가기 ↑</a></footer><div aria-hidden="true" class="lightbox" id="lightbox"><button aria-label="닫기" class="lightbox-close">×</button><img alt="확대 이미지"/></div><script src="site.js"></script></body></html>

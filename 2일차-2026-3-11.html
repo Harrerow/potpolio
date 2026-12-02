@@ -1,0 +1,963 @@
+<html><head><meta charset="utf-8"/><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>2일차 (2026/3/11) | Portfolio</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="style.css" rel="stylesheet"/></head><body class="notion-page"><header class="sitebar"><a class="brand" href="index.html">PORTFOLIO<span> / ARCHIVE</span></a><a class="back" href="index.html">← 전체 프로젝트</a></header><article class="page sans" id="32064c32-31d7-80aa-b3e0-fa83b02072df"><header><h1 class="page-title" dir="auto">2일차 (2026/3/11)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 class="" dir="auto" id="32064c32-31d7-80ba-9305-d637ab1d0434"><strong>01. 변수</strong></h2><p class="" dir="auto" id="32064c32-31d7-8000-bbf4-ed17c2df1952">
+</p><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80b5-a565-d7607d7b0afd"><li style="list-style-type:disc">데이터터의 재사용을 위해 불필요한 코드를 줄이고 가독성을 향상시키며 코드의 유지보수를 용이하게 하기위해 사용</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80fc-a64f-fa4ce17f1d12"><li style="list-style-type:disc">오른쪽 데이터를 왼쪽 변수에 할당한다 &gt;&gt;포스트잇</li></ul><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"/><script crossorigin="anonymous" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script><pre class="code code-wrap" data-notion-code-syntax="python" id="32064c32-31d7-8051-8fad-ff4b7cb46092"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">a=2
+b=3
+c=a+b
+print(c)</code></pre><p class="" dir="auto" id="32064c32-31d7-8036-8b2e-cefa5ead0d90">
+</p><h2 class="" dir="auto" id="32064c32-31d7-80eb-a4b3-ed19a231067e"><strong>02. 변수 규칙(rule)</strong></h2><p class="" dir="auto" id="32064c32-31d7-8028-b1f1-ec52b251b8b8">
+</p><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80fc-9e90-ef33288634b0"><li style="list-style-type:disc">파이썬은 많은 사람들이 사용하는 프로그래밍 언어</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-8061-8bcc-fd12c3ac8c33"><li style="list-style-type:disc">누가봐도 이게 무슨 변수를 의미하는지 쉽게 알아볼 수 있는 변수명을 쓰는 게 국룰</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-8067-b4ab-f41fa20b2eb4"><li style="list-style-type:disc">총점 : totalscore=90, averagetemperature=13</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-8034-9a10-ccef67513e67"><li style="list-style-type:disc">두 개 이상 합성어면 가운데 언더바 넣어줘라</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80bb-abe8-fc94b833389c"><li style="list-style-type:disc">total_score=90, average_temperature=13</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80c4-be30-f94e370dc320"><li style="list-style-type:disc">줄일 수 있는 모음은 줄여라</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80f0-a8dd-c5272c6de977"><li style="list-style-type:disc">avg_temp=13</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-8061-807d-e3c7d6a41770"><li style="list-style-type:disc">대소문자를 구분</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80c4-a7ac-efb1dd961000"><li style="list-style-type:disc">myvar=10</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80f2-9be6-ee66ff37bf8a"><li style="list-style-type:disc">myVar=20 서로 다른 변수 입니다.</li></ul><h2 class="block-color-yellow_background" data-notion-highlight="yellow_background" dir="auto" id="32064c32-31d7-80f4-856b-e2d4c713f9a3"><strong>변수명은 절대로 숫자로 시작할 수없음</strong></h2><p class="" dir="auto" id="32064c32-31d7-80f3-a0f8-d27b2df6acd3"><br/>• 2a=10 (절대안됨)</p><h2 class="" dir="auto" id="32064c32-31d7-80c0-bf39-f34714840ead"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"><strong>파이썬에서 특별한 기능을 하는 기능어는 변수명으로 사용 불가(30여개)</strong></mark></h2><pre class="code code-wrap" data-notion-code-syntax="python" id="32064c32-31d7-8004-9486-d18d4d8bd031"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">import keyword
+print(keyword.kwlist)</code></pre><p class="" dir="auto" id="32064c32-31d7-80b9-99f4-c6d8eb71527a">
+</p><h2 class="" dir="auto" id="32064c32-31d7-8006-98ef-cd0d3d758407"><strong>03. 데이터의 종류</strong></h2><p class="" dir="auto" id="32064c32-31d7-80b8-83ff-cba9f6417c9f">
+</p><ol class="numbered-list" dir="auto" id="32064c32-31d7-8048-8afb-d6d2bf60926c" start="1" type="1"><li>정수형 : 소수점이없는 숫자</li></ol><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80e5-a28d-fd39aa84e9be"><li style="list-style-type:disc">integer(인티져), int</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-808e-b1cb-f08b3a447468"><li style="list-style-type:disc">age=25 &gt;&gt;&gt;&gt;&gt; 25는 정수형 int입니다.</li></ul><ol class="numbered-list" dir="auto" id="32064c32-31d7-8068-91af-e35185e09794" start="1" type="1"><li>실수형 : 소수점이 있는 숫자</li></ol><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80f9-978b-f5029a0a39c4"><li style="list-style-type:disc">float(플롯), float</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-807c-af97-c07301c42389"><li style="list-style-type:disc">pi=3.14</li></ul><ol class="numbered-list" dir="auto" id="32064c32-31d7-8047-a6d2-d08fa0d48362" start="1" type="1"><li>문자형 : 텍스트</li></ol><ul class="bulleted-list" dir="auto" id="32064c32-31d7-800b-8c93-fdda4d8d7141"><li style="list-style-type:disc">string(스트링), str</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80ca-b21c-eba9fcd777ad"><li style="list-style-type:disc">name='성안고' (따옴표를 사용, ", '상관x)</li></ul><p class="" dir="auto" id="32064c32-31d7-8098-88a6-cb2a0b89e4f3">
+</p><h2 class="" dir="auto" id="32064c32-31d7-8042-bcdc-e5c7332faf18"><strong>04. 문자열 슬라이싱</strong></h2><pre class="code code-wrap" data-notion-code-syntax="python" id="32064c32-31d7-80cc-8789-d09d0801c519"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">name='apple'
+print(name[0])
+print(name[1])
+print(name[2])
+print(name[3])
+print(name[4])
+print(name[0:3])</code></pre><p class="" dir="auto" id="32064c32-31d7-807d-88fb-cd2f4b616a8e">
+</p><h2 class="" dir="auto" id="32064c32-31d7-80a4-a5aa-c9cf3b0884e8"><strong>05. 문자열 연산</strong></h2><p class="" dir="auto" id="32064c32-31d7-8058-874a-c1b256e35b7e"><br/>• 덧셈과, 곱셈이 가능한데, 사칙연산에서의 연산은 아니고, 이어주고, 반복해준다는의미로 사용</p><pre class="code code-wrap" data-notion-code-syntax="python" id="32064c32-31d7-80a4-9e67-deae17f97afc"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">first_name="Hwarang"
+last_name="lee"
+full_name=first_name+last_name
+repeat=last_name*3
+print(full_name)
+print(repeat)</code></pre><p class="" dir="auto" id="32064c32-31d7-8018-a056-e001b329b7ea">
+</p><h2 class="" dir="auto" id="32064c32-31d7-80dc-95c6-cfa9f9362422"><strong>06. 문자열 메서드</strong></h2><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80fe-83e0-f36f93026718"><li style="list-style-type:disc">메서드=함수이다.</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-8024-bf39-e14dc9b49a6c"><li style="list-style-type:disc">편리하게 함수를 사용하기 위해.</li></ul><ul class="bulleted-list" dir="auto" id="32064c32-31d7-80ea-9b73-f3b9b6fe0f01"><li style="list-style-type:disc">변수 뒤에 .000() &gt;&gt;&gt; 요런 형태</li></ul><pre class="code code-wrap" data-notion-code-syntax="python" id="32064c32-31d7-80ca-94f2-f9a6bc2b8209"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">sentence="Iam SO hungry."
+upper_sentence=sentence.upper()
+lower_sentence=sentence.lower()
+print(upper_sentence, lower_sentence)</code></pre><p class="" dir="auto" id="32064c32-31d7-80be-ba18-d2aea932e184">
+</p><h2 class="" dir="auto" id="32064c32-31d7-8001-abe6-d70c12055431"><strong>07. 조건문</strong></h2><p class="" dir="auto" id="32064c32-31d7-8032-a5a6-ded70a547f3b">if 조건: vv실행할 내용</p><pre class="code code-wrap" data-notion-code-syntax="python" id="32064c32-31d7-80ac-a241-c1acfba3d842"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">number=int(input("숫자를 입력해주세요."))
+
+if number&gt;0:
+  print("당신께서 입력하신 숫자는 양수입니다.")
+
+if number&lt;0:
+  print("당신께서 입력하신 숫자는 음수입니다.")
+
+if number==0:
+  print("당신께서 입력하신 숫자는 0입니다.")</code></pre><p class="" dir="auto" id="32064c32-31d7-806c-b0a3-fe6170d4fe1a">
+</p><h2 class="" dir="auto" id="32064c32-31d7-80f7-a94c-c6c9ed027c6a"><strong>08. 다중조건문</strong></h2><p class="" dir="auto" id="32064c32-31d7-80e3-ac2b-f7a07c542153">예시 : 성취도 산출 계산기 프로그램 </p><p class="" dir="auto" id="32064c32-31d7-8046-be74-e0c764e7b8b3">if 조건: <div class="indented"><p class="" dir="auto" id="32064c32-31d7-8002-9d54-d5885c863e1f">실행 결과 </p></div></p><p class="" dir="auto" id="32064c32-31d7-80ae-8711-fada67cf246f">elif 조건:<div class="indented"><p class="" dir="auto" id="32064c32-31d7-8078-bd1d-e9d70977619d">실행 결과2</p></div></p><pre class="code code-wrap" data-notion-code-syntax="python" id="32064c32-31d7-8086-b482-d39b9573de21"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">score=int(input('당신의 점수를입력하세요.'))
+
+if score&gt;90:
+  print("당신의 성취도는A에요.")
+elif score&gt;80:
+  print("당신의 성취도는 B에요.")
+elif score&gt;70:
+  print("당신의 성취도는 C에요.")
+elif score&gt;60:
+  print("당신의 성취도는 C에요.")
+elif score&gt;50:
+  print("당신의 성취도는 E에요.")
+else:
+  print("당신의 성취도는 F에요.")</code></pre><h3 class="" dir="auto" id="32064c32-31d7-8068-9984-f94f5bde6609">GPT활용 GUI 보완버전</h3><pre class="code code-wrap" data-notion-code-syntax="python" id="32064c32-31d7-8014-9d71-de829105378f"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">import tkinter as tk
+from tkinter import messagebox
+
+def check_score():
+    try:
+        score = int(entry.get())
+        if score &gt; 90:
+            grade = "A"
+        elif score &gt; 80:
+            grade = "B"
+        elif score &gt; 70:
+            grade = "C"
+        elif score &gt; 60:
+            grade = "D"
+        elif score &gt; 50:
+            grade = "E"
+        else:
+            grade = "F"
+        messagebox.showinfo("성취도 결과", f"당신의 성취도는 {grade}에요.")
+    except ValueError:
+        messagebox.showerror("입력 오류", "숫자를 입력해주세요.")
+
+# GUI 창 설정
+root = tk.Tk()
+root.title("성취도 계산기")
+
+label = tk.Label(root, text="당신의 점수를 입력하세요:")
+label.pack(padx=10, pady=5)
+
+entry = tk.Entry(root)
+entry.pack(padx=10, pady=5)
+
+button = tk.Button(root, text="결과 확인", command=check_score)
+button.pack(padx=10, pady=10)
+
+root.mainloop()</code></pre><figure dir="ltr" id="32064c32-31d7-805c-90d3-d0ea680ef326"><div class="source"><a data-notion-file="%EC%84%B1%EC%B7%A8%EB%8F%84_%EA%B3%84%EC%82%B0%EA%B8%B0.py" data-notion-file-alias="성취도 계산기.py" href="assets/%EC%84%B1%EC%B7%A8%EB%8F%84_%EA%B3%84%EC%82%B0%EA%B8%B0.py">성취도 계산기.py</a></div></figure><p class="" dir="auto" id="32064c32-31d7-80be-a9ea-d5754bb1ae34">
+</p><h2 class="" dir="auto" id="32064c32-31d7-80c5-9ca2-f6ecc752c7e6">직접 아이디어 생각하여 프로그램 만들기</h2><p class="" dir="auto" id="32064c32-31d7-8075-9457-cbe0c2c99f80">내신 성적으로 가능 대학 계산 프로그램(5등급제 기준)</p><pre class="code code-wrap" data-notion-code-syntax="python" id="32064c32-31d7-8092-911c-cf2798f687c4"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">socre=float(input("당신의 내신 성적을 입력하세요."))
+
+if score==1:
+  print("당신의 가능한 대학 서울대, 고려대, 연세대입니다.")
+elif score&gt;1:
+  print("당신의 가능 대학은 서강대, 성균관대, 한양대입니다.")
+elif score&gt;1.1:
+  print("당신의 가능 대학은 중앙대, 경희대, 서울시립대입니다.")
+elif score&gt;1.2:
+  print("당신의 가능 대학은 건국대, 홍익대, 동국대입니다.")
+elif score&gt;1.3:
+  print("당신의 가능 대학은 국민대, 세종대, 아주대입니다.")
+elif score&gt;1.4:
+  print("당신의 가능 대학은 적어도 in서울입니다.")
+elif score&gt;2:
+  print("in서울에 실패하셨습니다.")
+elif score&gt;5:
+  print("등급제도가 다릅니다.")</code></pre><p class="" dir="auto" id="32064c32-31d7-808f-8781-de5c42526cac">
+</p><h3 class="" dir="auto" id="32064c32-31d7-80b3-8963-ef24f82ffaf0">GPT활용 GUI보완 버전</h3><pre class="code code-wrap" data-notion-code-syntax="python" id="32064c32-31d7-8077-9237-d3665160ecc9"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">import tkinter as tk
+from tkinter import messagebox
+
+def check_university():
+    try:
+        score = float(entry.get())
+        
+        if score == 1:
+            result = "당신의 가능한 대학: 서울대, 고려대, 연세대"
+        elif 1 &lt; score &lt;= 1.1:
+            result = "당신의 가능한 대학: 서강대, 성균관대, 한양대"
+        elif 1.1 &lt; score &lt;= 1.2:
+            result = "당신의 가능한 대학: 중앙대, 경희대, 서울시립대"
+        elif 1.2 &lt; score &lt;= 1.3:
+            result = "당신의 가능한 대학: 건국대, 홍익대, 동국대"
+        elif 1.3 &lt; score &lt;= 1.4:
+            result = "당신의 가능한 대학: 국민대, 세종대, 아주대"
+        elif 1.4 &lt; score &lt;= 2:
+            result = "당신의 가능한 대학: 적어도 in서울"
+        elif 2 &lt; score &lt;= 5:
+            result = "in서울에 실패하셨습니다."
+        else:
+            result = "등급제도가 다릅니다."
+        
+        messagebox.showinfo("대학 가능성 결과", result)
+    except ValueError:
+        messagebox.showerror("입력 오류", "숫자를 입력해주세요.")
+
+# GUI 창 설정
+root = tk.Tk()
+root.title("대학 가능성 계산기")
+
+label = tk.Label(root, text="당신의 내신 성적을 입력하세요 (예: 1.2):")
+label.pack(padx=10, pady=5)
+
+entry = tk.Entry(root)
+entry.pack(padx=10, pady=5)
+
+button = tk.Button(root, text="결과 확인", command=check_university)
+button.pack(padx=10, pady=10)
+
+root.mainloop()</code></pre><figure dir="ltr" id="32064c32-31d7-80bb-8c29-d812044bffb9"><div class="source"><a data-notion-file="%EB%8C%80%ED%95%99_%EA%B0%80%EB%8A%A5.py" data-notion-file-alias="대학 가능.py" href="assets/%EB%8C%80%ED%95%99_%EA%B0%80%EB%8A%A5.py">대학 가능.py</a></div></figure><h2 class="" dir="auto" id="32064c32-31d7-80f5-bfb0-d2f4d014302f">브레드보드와 LED 사용법</h2><h3 class="" dir="auto" id="32064c32-31d7-807a-a459-fcb63bc88ffa">브레드보드</h3><p class="" dir="auto" id="32064c32-31d7-804c-9d7f-c21edc7bed48">브레드보드는 간단한 회로를 납땜 없이 바로 작동 시켜주는 작은 그림 판 같은 걸로 </p><figure class="image" data-notion-image="image%2016.png" dir="ltr" id="32064c32-31d7-80bc-964e-ec66fefe04af"><a href="assets/image%2016.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/image%2016.webp" style="width:497.984375px"/></a></figure><p class="" dir="auto" id="32064c32-31d7-80f6-98af-cd8e8c62fe5a">위 사진과 같은 줄에서만 같은 극의 전기가 통한다</p><h3 class="" dir="auto" id="32064c32-31d7-80cf-8185-e55218296f5e">LED</h3><p class="" dir="auto" id="32064c32-31d7-80ef-9fca-d9b17b6bd4d4">LED는 발광 다이오드의 줄임말로 긴 쪽이 + 짧은 쪽이 -이다</p><h2 class="" dir="auto" id="32064c32-31d7-80a6-aa4a-d0afd27048c9">위 두 가지와 아두이노 회로까지 조합해 간단한 신호등을 만들 수 있다</h2><figure dir="ltr" id="32064c32-31d7-80dd-bbe5-f95d6cd62415"><a class="bookmark source" href="https://www.tinkercad.com/things/6Do7dFjbL8v-mighty-jarv-robo"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title"></div></div><div class="bookmark-href">https://www.tinkercad.com/things/6Do7dFjbL8v-mighty-jarv-robo</div></div></a></figure><p class="" dir="auto" id="32064c32-31d7-80ec-84cd-ecc7c3f88e09">
+</p><h2 class="" dir="auto" id="32064c32-31d7-806f-b62b-ff6c585c92f7">추가로 정격 전압은 V=IR을 이용해서 구할 수 있다</h2><p class="" dir="auto" id="32064c32-31d7-80ac-b9c1-d4f432629e9b">ex) V=5V I=0.02라면 저항은 250옴이다</p><p class="" dir="auto" id="32064c32-31d7-801c-9416-d61047efd5fb">
+</p><hr dir="auto" id="32064c32-31d7-80b1-a752-f92830bcca15"/><h2 class="" dir="auto" id="32064c32-31d7-8041-8b69-df5b55fcd984">느낀점 및 배운점</h2><h3 class="" dir="auto" id="32064c32-31d7-8038-b8e6-e8376feeabc1">배운점</h3><ol class="numbered-list" dir="auto" id="32064c32-31d7-8023-9be2-f5789829ab25" start="1" type="1"><li>파이썬의 기초적인 코드들과 GPT와 tkinter 라이브러리를 이용하여 프로그램을 GUI로까지 구현하는 방법을 배우고 구현함</li></ol><ol class="numbered-list" dir="auto" id="32064c32-31d7-80da-b558-c149404d86b0" start="2" type="1"><li>파이썬을 실행시킬 수 있는 대화형 IDE인 IDLE (Python 3.11 64-bit)을 이용하여 컴파일 및 실행시키는 방법을 배움</li></ol><ol class="numbered-list" dir="auto" id="32064c32-31d7-8081-8f83-dd2408f2fa54" start="3" type="1"><li>브레드보드의 활용 법과 LED와 아두이노를 연결시켜 직접 블럭코딩으로 어떻게 작동되는지 그리고 LED의 정격 전압을 구하는 방법을 배움</li></ol><h3 class="" dir="auto" id="32064c32-31d7-8021-82b5-c95dc0e0330d">느낀 점</h3><p class="" dir="auto" id="32064c32-31d7-80da-a622-f1f0dde51eb0">이미 알고 있었던 코드들도 있었지만 좀 더 자세히 그리고 모르던 코드들도 알 수 있는 시간 이였기에 나에겐 복습과 심화를 동시에 하는 뜻 깊은 시간 이였으며 간단한 코드와 GPT의 도움으로 충분한 계산 프로그램을 만들어서 결과물을 보고 성취감을 느낌<br/>브레드보드와 특히 어려운 정격 전압을 구하는 법을 까먹고 있었는데 이번 시간으로 다시 상기시켜서 다행이라고 생각이 들고 이것들을 활용하여 신호등을 만들며 또 다시 흥미를 느낌<br/>오늘 시간으로 코딩에 대한 흥미가 더욱 커졌으며 앞으로 좀 더 자세하고 복잡한 코드까지 배워 게임을 직접 뜯고 해석하는 활동을 해보고 싶다는 생각이 들음</p><p class="" dir="auto" id="32064c32-31d7-80c3-93d7-eb4398aeeb5a">
+</p><p class="" dir="auto" id="32064c32-31d7-8030-89cb-c7b5482d4bd1">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span><footer class="page-footer"><span>PORTFOLIO ARCHIVE</span><a href="index.html">홈으로 돌아가기 ↑</a></footer><div aria-hidden="true" class="lightbox" id="lightbox"><button aria-label="닫기" class="lightbox-close">×</button><img alt="확대 이미지"/></div><script src="site.js"></script></body></html>

@@ -1,0 +1,958 @@
+<html><head><meta charset="utf-8"/><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>개인연구과제 | Portfolio</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="style.css" rel="stylesheet"/></head><body class="notion-page"><header class="sitebar"><a class="brand" href="index.html">PORTFOLIO<span> / ARCHIVE</span></a><a class="back" href="index.html">← 전체 프로젝트</a></header><article class="page sans" id="41264c32-31d7-8020-9905-e95a86c676c2"><header><h1 class="page-title" dir="auto">개인연구과제</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 class="" dir="auto" id="41264c32-31d7-804d-836f-df62d50924cb">개인연구과제 주제 및 선정사유</h2><h3 class="" dir="auto" id="41264c32-31d7-805d-badf-f88198411ed4">아두이노와 DY-SV17F 모듈을 이용한 노래 재생 및 가사 표시</h3><p class="" dir="auto" id="41264c32-31d7-804c-9fc5-fb4bd7517895">가끔씩 평소에 들고 다닐수 있는 MP3는 무슨 원리로 작동을 하고 그러한 MP3가 요즘에 있는 음악 스트리밍 앱처럼 실시간으로 노래에 맞는 가사를 동기화해서 표시해주는 기능또한 추가할수는 없을까라는 궁금증을 시작으로 직접 프로젝트를 하나쯤 만들어보자고 생각을하여 만들게 되었다.</p><p class="" dir="auto" id="41264c32-31d7-8086-9e21-eb9da78f69e9">
+</p><h2 class="" dir="auto" id="41264c32-31d7-8005-b044-c48361a99fea">DY-SV17F 모듈이란?</h2><figure class="image" data-notion-image="image%2012.png" dir="ltr" id="41264c32-31d7-806b-8872-d4a021ba054a"><a href="assets/image%2012.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/image%2012.webp" style="width:333.984375px"/></a></figure><p class="" dir="auto" id="41264c32-31d7-8091-9d50-dc7ad153dce0">DY-SV17F 모듈은 4MB의 내장 플래시 메모리가 탑재되어있으며 자체 앰프또한 탑재하고 있는 MP3/WAV 음성 재생 모듈이다.</p><h2 class="" dir="auto" id="41264c32-31d7-80ea-9a5f-ce57848b69bc">구성과 핀 번호들</h2><ul class="bulleted-list" dir="auto" id="41264c32-31d7-80cf-afcc-db4d2a090bbd"><li style="list-style-type:disc">1 ~ 8번 (IO0 ~ IO7) | IO트리거 입력 핀</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-80cf-a2b5-fee7e44831ab"><li style="list-style-type:disc">9번 (GND) | 접지</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-80f9-9dd4-df6e47309bbd"><li style="list-style-type:disc">10번 (CON1) | 동작 모드 설정 핀 1</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-8022-a70e-c05716fc6ff5"><li style="list-style-type:disc">11번 (CON2) | 동작 모드 설정 핀 2</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-80c8-b752-eac481b724f0"><li style="list-style-type:disc">12번 (CON3) | 모드 설정 핀 3</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-8028-8a83-d5bbc20e6839"><li style="list-style-type:disc">13번 (V5) | 전원 DC 5V</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-8029-bab9-e416e7ca7794"><li style="list-style-type:disc">14번 (V3.3) | 내부 3.3V 출력 핀</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-8083-8be7-fc91f7f31086"><li style="list-style-type:disc">15번 (DACR) | 오디오 오른쪽 채널 출력</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-8021-888b-d2a20db218ad"><li style="list-style-type:disc">16번 (DACL) | 오디오 왼쪽 출력</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-800f-90a9-f9b8684f6186"><li style="list-style-type:disc">17번 (SPK-) | 5W 앰프 스피커 출력( - )</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-80b9-8d02-ed5472c2c7e5"><li style="list-style-type:disc">18번 (SPK+) | 5W 앰프 스피커 출력 ( + )</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-809a-8779-d6052c61578b"><li style="list-style-type:disc">마이크로 USB | 마이크로 USB 케이블 연결</li></ul><p class="" dir="auto" id="41264c32-31d7-807d-bfac-ec914a19af09">
+</p><h2 class="" dir="auto" id="41264c32-31d7-80f1-bb6a-db80b5158a3b">CON1 ~ CON3으로 조절하는 동작 모드</h2><p class="" dir="auto" id="41264c32-31d7-80a9-8150-cfd90ca7aadc">CON1부터 CON3에다가 무슨 핀에 GND를 넣고 5V를 넣는지에 따라서 동작 모드가 달라진다<br/>GND를 0으로, 5V를 1로 표현을 해서 동작 모드를 나열하면</p><table class="simple-table" dir="ltr" id="41264c32-31d7-80e9-8fdb-e33520b783fe"><tbody><tr dir="ltr" id="41264c32-31d7-8055-918d-ced9bbfd9dd4"><td class="" id="Ct{m" style="width:57.65625px">CON1</td><td class="" id="TnWn" style="width:60.65625px">CON2</td><td class="" id="PRGu" style="width:65.65625px">CON3</td><td class="" id="F:|x" style="width:139px">동작 모드 이름</td><td class="" id="kecd" style="width:387px">동작 방식</td></tr><tr dir="ltr" id="41264c32-31d7-801d-a855-dc018489adc2"><td class="" id="Ct{m" style="width:57.65625px">0</td><td class="" id="TnWn" style="width:60.65625px">0</td><td class="" id="PRGu" style="width:65.65625px">0</td><td class="" id="F:|x" style="width:139px">I/O 기본 모드 0</td><td class="" id="kecd" style="width:387px">IO0 ~ IO7 핀에 버튼을 달아서 누르면 노래가 나오고 떼면 멈춘다</td></tr><tr dir="ltr" id="41264c32-31d7-801a-b82c-ed3cc72d4f4d"><td class="" id="Ct{m" style="width:57.65625px">0</td><td class="" id="TnWn" style="width:60.65625px">0</td><td class="" id="PRGu" style="width:65.65625px">1</td><td class="" id="F:|x" style="width:139px">UART 시리얼 모드</td><td class="" id="kecd" style="width:387px">아두이노 통신 제어용으로 통신선 (TX / RX)를 연결해서 명령어로 제어한다.</td></tr><tr dir="ltr" id="41264c32-31d7-8092-82fb-fccea7bebc07"><td class="" id="Ct{m" style="width:57.65625px">0</td><td class="" id="TnWn" style="width:60.65625px">1</td><td class="" id="PRGu" style="width:65.65625px">0</td><td class="" id="F:|x" style="width:139px">I/O 독립 모드 0</td><td class="" id="kecd" style="width:387px">독립형 버튼 방식으로 버튼을 누르면 끝까지 노래가 재생된다.</td></tr><tr dir="ltr" id="41264c32-31d7-8069-9e89-c13740a51fd4"><td class="" id="Ct{m" style="width:57.65625px">0</td><td class="" id="TnWn" style="width:60.65625px">1</td><td class="" id="PRGu" style="width:65.65625px">1</td><td class="" id="F:|x" style="width:139px">I/O 독립 모드 1</td><td class="" id="kecd" style="width:387px">버튼을 누르면 재생되고 한번 더 누르면 멈춘다.</td></tr><tr dir="ltr" id="41264c32-31d7-8098-914a-f612811b210b"><td class="" id="Ct{m" style="width:57.65625px">1</td><td class="" id="TnWn" style="width:60.65625px">0</td><td class="" id="PRGu" style="width:65.65625px">0</td><td class="" id="F:|x" style="width:139px">I/O 조합 모드 0</td><td class="" id="kecd" style="width:387px">IO 핀의 전압 상태를 8비트 이진수로 조합하여 버튼 조합에 따라 최대 255곡을 선택하여 재생한다.</td></tr><tr dir="ltr" id="41264c32-31d7-80e9-820c-f7cebd3533ee"><td class="" id="Ct{m" style="width:57.65625px">1</td><td class="" id="TnWn" style="width:60.65625px">0</td><td class="" id="PRGu" style="width:65.65625px">1</td><td class="" id="F:|x" style="width:139px">릴레이 모드</td><td class="" id="kecd" style="width:387px">IO 핀들을 행/열 형태로 엮어서 키패드처럼 수많은 곡을 제어한다.</td></tr><tr dir="ltr" id="41264c32-31d7-80a1-a3d8-f9b1126d8e02"><td class="" id="Ct{m" style="width:57.65625px">1</td><td class="" id="TnWn" style="width:60.65625px">1</td><td class="" id="PRGu" style="width:65.65625px">0</td><td class="" id="F:|x" style="width:139px">I/O 조합 모드 1</td><td class="" id="kecd" style="width:387px">조합 모드0과 비슷하지만 버튼을 누르고 있는 도중에만 이진수 조합 파일이 유지된다.</td></tr></tbody></table><h2 class="" dir="auto" id="41264c32-31d7-80ee-83c1-e0947cf2a1d2">IO 독립 모드 (I/O 독립 모드 0)</h2><p class="" dir="auto" id="41264c32-31d7-804e-beb2-e2234d494cef">이 모듈은 아두이노같은 외부 마이크로컨트롤러를 무조건적으로 연결안해도 I/O 독립 모드0 이라는 모드가 존재한다</p><p class="" dir="auto" id="41264c32-31d7-80a5-8639-d823441196aa">각 IO핀을 GND로 떨어뜨렸을때 IO1에 떨어뜨리면 00001.mp3가 나오고 IO2에 떨어뜨리면 00002.mp3가 나오듯이 각각에 해당된 노래를 외부 마이크로컨트롤러없이 재생할 수 있다.</p><h2 class="" dir="auto" id="41264c32-31d7-8065-808f-f85cbcb47f79">UART 모드</h2><p class="" dir="auto" id="41264c32-31d7-80c6-b15a-d8c95e627acf">시리얼통신 (9600bps)를 이용해서 아두이노로 음량 조절, 일시정지, 특정 트랙 지정 재생등 최대 65535곡을 재생 가능하며 매우 정밀하게 제어할수 있는 모드이다.</p><p class="" dir="auto" id="41264c32-31d7-8028-ad5f-f4c1095dad17">
+</p><h1 class="" dir="auto" id="41264c32-31d7-8070-b4f9-e3c4b8098a16">이 모듈을 선택한 이유</h1><p class="" dir="auto" id="41264c32-31d7-8061-9e76-f68dd7e36c69">굳이 이 모듈 외에도 후보로는 Micro Sd카드를 이용한 DFPlayer Mini 모듈이 있었는데 DY-SV17F 모듈은 DFPlayer Mini 모듈에 비해 마이크로핀을 연결해서 바로 4MB의 용량을 쓸수 있다는 점에서 큰 우위를 가져갔으며 그 외에도 시리얼 통신 지원과 고출력 앰프가 내장되어있다는 점에서 이 모듈을 선택하게 되었다.</p><h1 class="" dir="auto" id="41264c32-31d7-80ef-a392-fbcede7c81bb"> 아두이노를 활용한 실습</h1><p class="" dir="auto" id="41264c32-31d7-80e8-9070-f17a85aa565e">우선 재생할 노래는 그냥 내가 좋아하는 음악인 MILI의 HERO라는 곡으로 선정했다.</p><figure dir="ltr" id="41264c32-31d7-8058-901b-ecbbd89740f2"><div class="source"><a href="https://www.youtube.com/watch?v=ZuifkacZ0TA&amp;list=RDZuifkacZ0TA">https://www.youtube.com/watch?v=ZuifkacZ0TA&amp;list=RDZuifkacZ0TA</a></div></figure><ul class="bulleted-list" dir="auto" id="41264c32-31d7-8044-91e1-ea6b8f72d02e"><li style="list-style-type:disc">아두이노 UNO</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-803c-bbc5-d8ffdb9697dd"><li style="list-style-type:disc">DY-SV17F 모듈</li></ul><ul class="bulleted-list" dir="auto" id="41264c32-31d7-80b3-821c-fd5421e8e058"><li style="list-style-type:disc">I2C LCD 1602</li></ul><p class="" dir="auto" id="41264c32-31d7-80c3-b70b-dbe8314724f9">을 주 모듈들로 사용하였다.</p><p class="" dir="auto" id="41264c32-31d7-8086-8d7b-f9f749d4867d">각각 GND와 5V핀은 공통으로 묶었으며 8옴짜리 스피커와 DY-SV17F 모듈을 바로 연결했고 안정적인 전압 유지를 위해 전해 콘덴서를 GND와 5V에 연결했으며 DY-SV17F 모듈과 아두이노 사이 시리얼통신을 위해 TX / IO0 핀을 아두이노 7번 핀과 연결시켰다. LCD는 SDA핀을 아두이노 A4번핀 , SCL핀을 아두이노 A5번 핀으로 연결하였다. 푸시 버튼을 누름으로써 재생되게 하기 위해 다리 한쪽은 GND 공통에 한쪽은 아두이노 2번 핀으로 연결했다.</p><p class="" dir="auto" id="41264c32-31d7-802c-a12b-f50d6dd033ee">결과적으로는 버튼을 누르면 아두이노를 통해서 노래가 재생됨과 동시에 아두이노 코드 속에 있는 가사가 LCD로 나온다.</p><p class="" dir="auto" id="41264c32-31d7-8070-a94e-e2f3242ea8f0">
+</p><figure class="image" data-notion-image="KakaoTalk_20261109_013340176.jpg" dir="ltr" id="41264c32-31d7-805d-a99d-dfed8b3a72a6"><a href="assets/KakaoTalk_20261109_013340176.webp"><img class="content-image" data-lightbox="true" decoding="async" loading="lazy" src="assets/KakaoTalk_20261109_013340176.webp" style="width:2800px"/></a></figure><h2 class="" dir="auto" id="41264c32-31d7-8091-b822-f7f725e67e02">코드</h2><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"/><script crossorigin="anonymous" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script><script crossorigin="anonymous" integrity="sha512-namzGTZvHaug0jeipHRN2pMepMiJj+EbrloktVFlMYGnA0EwZhbdLeENjBYLCgoghVbZGinIz/FFYHmB0o3wLw==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script><pre class="code code-wrap" data-notion-code-syntax="cpp" id="41264c32-31d7-803a-a816-e1546a3bd7ea"><code class="language-cpp" style="white-space:pre-wrap;word-break:break-all">#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+const int MP3_TRIGGER_PIN = 7; // DY-SV17F IO0(TX) 핀 연결
+const int BUTTON_PIN = 2;      // 재생 버튼 핀 연결
+
+struct LyricSegment {
+  unsigned long timeMs;
+  const char* line1;
+  const char* line2;
+};
+
+// 가사 데이터 (성공했던 기본 구조 유지)
+const LyricSegment lyrics[] = {
+  {30700, "broaden", "my horizon"},
+  {34020, "Forever my hero"},
+  {38720, "I am your", "biggest fan"},
+  {47020, "Merry-go-round"},
+  {48600, "in a circle", "I run"},
+  {51490, "It's so much fun"},
+  {53200, "leaving", "reality behind"},
+  {56500, "One, two"},
+  {58650, "One, two,", "three, four"},
+  {60990, "I fall down", "the horseback"},
+  {63200, "with my", "cripple legs"},
+  {65350, "And then it", "starts to rain"},
+  {67700, "showing me", "it's all fake"},
+  {70350, "Raindrops wash", "down the facad"},
+  {72900, "hills are", "painted"},
+  {74640, "Birdies are", "robotic"},
+  {76300, "roses are", "made of clay"},
+  {80640, "Excitement", "that I feel"},
+  {84980, "Return them", "to the shelf"},
+  {86300, "cause now", "I understand"},
+  {89440, "Heroes cannot", "be real"},
+  {94300, "I wasn't", "who I am"},
+  {96470, "I don't know", "who I am"},
+  {99720, "Who am I?"},
+  {107270, "Here we go", "another lap"},
+  {108900, "prizes to claim"},
+  {109990, "Here's a dream", "for you"},
+  {111580, "Here's a dream", "for me"},
+  {113120, "Golden tickets", "in my bag"},
+  {114500, "stay unchanged"},
+  {116320, "Don't you", "love"},
+  {117000, "the thrill of", "the chase"},
+  {119880, "Just let me", "be your fan"},
+  {121100, "I wanna be", "your fan"},
+  {123080, "I'm still your", "biggest fan"},
+  {128300, "Why is it that", "some were given"},
+  {132000, "the role of", "villain?"},
+  {136100, "The moment they", "were released"},
+  {138950, "into", "this system?"},
+  {145460, "Stand up"},
+  {146000, "gallop on"},
+  {147620, "Nothing can", "be done by"},
+  {149970, "feeling so sorry", "for myself"},
+  {154250, "Hero on", "a plastic horse"},
+  {157850, "Fighting like", "it's real"},
+  {159000, "with", "a cardboard sword"},
+  {163790, "I know"},
+  {164600, "successful", "or not"},
+  {166400, "I am", "who I am"},
+  {169170, "I am my", "biggest fan"},
+  {174070, "I am my enemy", "and my friend"},
+  {177460, "HERO"},
+  {178120, "gonna prove"},
+  {179500, "my version", "of justice"},
+  {182520, "Is more just", "than yours"},
+  {186710, "UNO"},
+  {187800, "remaining on", "this stage"},
+  {189300, "I am the", "only one"},
+  {192450, "I am my", "biggest fan"},
+  {196780, "I am my enemy", "and my friend"}
+};
+const int TOTAL_LYRICS = sizeof(lyrics) / sizeof(lyrics[0]);
+
+bool isPlaying = false;
+unsigned long startTime = 0;
+int currentLyricIndex = 0;
+
+// MP3 모듈 재생 신호 출력 (확실하게 GND 트리거 전달)
+void triggerPlay() {
+  pinMode(MP3_TRIGGER_PIN, OUTPUT);
+  digitalWrite(MP3_TRIGGER_PIN, LOW);   // IO0을 GND로 낮춤 (재생 명령)
+  delay(250);                           // 모듈이 인식하도록 0.25초 유지
+  digitalWrite(MP3_TRIGGER_PIN, HIGH);  // 다시 HIGH로 복귀
+}
+
+void setup() {
+  // 모듈 제어 핀 초기화 (초기 상태 HIGH 유지)
+  pinMode(MP3_TRIGGER_PIN, OUTPUT);
+  digitalWrite(MP3_TRIGGER_PIN, HIGH);
+
+  // 버튼 핀 설정
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+
+  // LCD 초기화 (F() 매크로로 안내 문구 메모리 절약)
+  lcd.init();
+  lcd.backlight();
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(F("Mili"));
+  lcd.setCursor(0, 1);
+  lcd.print(F("Hero"));
+}
+
+void loop() {
+  // 버튼 감지
+  if (!isPlaying &amp;&amp; digitalRead(BUTTON_PIN) == LOW) {
+    delay(50); // 디바운싱
+    if (digitalRead(BUTTON_PIN) == LOW) {
+      isPlaying = true;
+      startTime = millis();
+      currentLyricIndex = 0;
+
+      lcd.clear();
+      triggerPlay(); // MP3 재생 시작 신호 송신
+    }
+  }
+
+  // 음악 재생 중 가사 출력
+  if (isPlaying) {
+    unsigned long elapsedTime = millis() - startTime;
+
+    if (currentLyricIndex &lt; TOTAL_LYRICS) {
+      if (elapsedTime &gt;= lyrics[currentLyricIndex].timeMs) {
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print(lyrics[currentLyricIndex].line1);
+        lcd.setCursor(0, 1);
+        lcd.print(lyrics[currentLyricIndex].line2);
+
+        currentLyricIndex++;
+      }
+    }
+  }
+}</code></pre><p class="" dir="auto" id="41264c32-31d7-80c1-9920-c8ec9333e779">AI 제미나이가 도와주어 확실하게 코드를 짯고 인터넷에 있는 밀리초의 가사가 나와있는 웹사이트를 참고하여 손수 하나하나 작성하였다. 하지만 LCD의 길이를 벗어나는 문장들이 몇몇개 있었는데 그 문장들은 적절하게 자른 뒤 맞는 밀리초를 하나하나 찾아서 적절하게 배치했다.</p><h2 class="" dir="auto" id="41264c32-31d7-80de-9c73-ceff4004e82b">개선해야 될 점</h2><p class="" dir="auto" id="41264c32-31d7-8018-b78b-d6651e0ca133">노래의 용량은 DV-SV17F 모듈안에 모두 들어가지만 노래의 가사를 적는 동안 아두이노 UNO의 메모리가 부족한 문제가 생겼고 이를 해결하기 위해 반복되는 가사는 하나의 명령어로 남기고 앞 부분의 가사를 잘라서 메모리를 임시적으로 확보하여 작동이 원활하게 되게 하였다.</p><p class="" dir="auto" id="41264c32-31d7-80cd-89c0-c14043d512fe">이를 고치기 위해선 SD 카드 모듈을 추가해서 노래 가사를 TXT 파일로 저장하고 불러오는 방법이나<br/>모드 자체를 ESP32나 아두이노 나노 에브리 보드로 바꾸는 방법이 있지만 자본의 문제로 개선은 추후에 해야할거 같다.</p><h2 class="" dir="auto" id="41264c32-31d7-808b-a027-e4e7b73dd328">느낀점</h2><p class="" dir="auto" id="41264c32-31d7-80eb-980b-ecce1937aa21">이번 프로젝트는 나의 주체적으로 한 첫번째 프로젝트였어서 되게 뜻이 깊었고 또한 성공적으로 해냈다는 점에서 큰 성취감을 이뤘다. 그리고 DY-SV17F 모듈은 원래 납땜이 안되있어서 문제였지만 이러한 문제를 직접 공동교육과정 선생님께 여쭤보아 납땜을 대신 해주시고 겸으로 납땜도 알려주셔서 기술을 배움과 동시에 문제도 해결하였다. 프로젝트를 진행하는 도중에 자꾸 중간에 코드가 작동이 안되거나 막히는 구간이 있엇지만 포기하지 않고 여러 정보와 AI를 적절하게 사용해가며 성공적으로 해결하고 고쳤다. 이렇게 모듈을 사용해서 노래의 가사 동기화를 맞출수 있는것을 보고 나중에는 직접 PCB로 간략화 하고 블루투스나 와이파이 모듈을 이용해서 실시간으로 스트리밍 플랫폼이랑 동기화해서 여러 노래랑 노래의 가사 또한 맞추는 휴대용 MP3를 직접 만들어보고 싶다는 생각이 들었다. 전체적으로 이번 프로젝트는 첫번째 주도 계획이자 성공하였고 나의 납땜이나 회로, 코딩의 기술 발전에 아주 큰 기여를 한 프로젝트가 되었다. 이번 기회로 자신감을 얻고 다른 프로젝트도 할 수 있을거같고 실패에도 성공을 향해 계속 달려간 나의 의지와 그에 대한 성취감을 매우 크게 느끼고 내 자신이 자랑스러울 정도다.</p><h1 class="" dir="auto" id="41264c32-31d7-8027-97d4-d34b09431782">소개 영상</h1><figure dir="ltr" id="41264c32-31d7-808d-a409-e7f931fae55e"><div class="source"><a href="https://www.youtube.com/watch?v=3EY3W6pg79w">https://www.youtube.com/watch?v=3EY3W6pg79w</a></div></figure><p class="" dir="auto" id="41264c32-31d7-80fa-8c26-ca13f28c0b6f">아래 영상은 직접 만든 뒤 찍은 영상입니다.</p><figure dir="ltr" id="41264c32-31d7-8034-98d3-c577a8e70b43"><div class="source"><a href="https://www.youtube.com/watch?v=324SUBXyU9E">https://www.youtube.com/watch?v=324SUBXyU9E</a></div></figure><p class="" dir="auto" id="41264c32-31d7-8006-a08c-d5ecea4cbbf0">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span><footer class="page-footer"><span>PORTFOLIO ARCHIVE</span><a href="index.html">홈으로 돌아가기 ↑</a></footer><div aria-hidden="true" class="lightbox" id="lightbox"><button aria-label="닫기" class="lightbox-close">×</button><img alt="확대 이미지"/></div><script src="site.js"></script></body></html>
